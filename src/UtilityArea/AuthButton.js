@@ -83,7 +83,7 @@ class AuthButton extends HTMLElement {
         this.addAdminMenuOptions = this.addAdminMenuOptions.bind(this);
         this.displayUserNameAsButtonLabel = this.displayUserNameAsButtonLabel.bind(this);
         this.isOverwriteAsLoggedOutRequested = this.isOverwriteAsLoggedOutRequested.bind(this);
-        this.removeEspaceMenuOptionWhenNotAuthor = this.removeEspaceMenuOptionWhenNotAuthor.bind(this);
+        this.addEspaceMenuOptionForAuthors = this.addEspaceMenuOptionForAuthors.bind(this);
     }
 
     async showLoginFromAuthStatus(shadowDOM) {
@@ -189,27 +189,13 @@ class AuthButton extends HTMLElement {
                         </li>
 
                         <!-- Room bookings -->
-                        <li role="menuitem" aria-disabled="false">
+                        <li role="menuitem" aria-disabled="false" id="room-bookings">
                             <a tabindex="0" data-testid="mylibrary-menu-room-bookings" data-analyticsid="mylibrary-menu-room-bookings" href="https://www.library.uq.edu.au/spaces" rel="noreferrer">
                                 ${svgRoomBooking}
                                 <span><span>Find library study spaces</span></span>
                             </a>
                         </li>
                         
-                        <!-- eSpace dashboard -->
-                        <li data-testid="mylibrary-espace" id="mylibrary-espace" role="menuitem" aria-disabled="false">
-                            <a tabindex="0" data-analyticsid="mylibrary-menu-espace-dashboard" href="https://espace.library.uq.edu.au/dashboard" rel="noreferrer">
-                                <svg width="24" height="26" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5.09961 12.7431L6.64248 11.2003C6.94248 10.9003 7.45677 10.9003 7.79963 11.2003L8.7425 12.1431C9.0425 12.4431 9.55679 12.4431 9.89965 12.1431L12.1711 9.87169C12.4711 9.57168 12.9854 9.57168 13.3282 9.87169L15.0854 11.6288C15.3854 11.9288 15.8997 11.9288 16.2426 11.6288L18.9426 8.97168" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M11.8291 3.57129V4.77624" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M3.42844 4.77148H20.5714C21.0429 4.77148 21.4286 5.1572 21.4286 5.62863V17.1573C21.4286 17.6287 21.0429 18.0144 20.5714 18.0144H3.42844C2.95701 18.0144 2.57129 17.6287 2.57129 17.1573V5.62863C2.57129 5.1572 2.95701 4.77148 3.42844 4.77148Z" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M12 17.9717V20.5016" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M9.42773 22.4286L11.9992 20.5L14.5706 22.4286" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <span><span>UQ eSpace dashboard</span></span>
-                            </a>
-                        </li>
-
                         <!-- Feedback -->
                         <li role="menuitem" aria-disabled="false" style="margin-bottom: 8px;">
                             <a tabindex="0" id="mylibrary-menu-feedback" data-testid="mylibrary-menu-feedback" data-analyticsid="mylibrary-menu-feedback" href="https://support.my.uq.edu.au/app/library/feedback" rel="noreferrer">
@@ -266,7 +252,7 @@ class AuthButton extends HTMLElement {
                 const account = userDetails?.account;
                 this.displayUserNameAsButtonLabel(shadowDOM, account);
                 this.addAdminMenuOptions(shadowDOM, account);
-                this.removeEspaceMenuOptionWhenNotAuthor(shadowDOM);
+                this.addEspaceMenuOptionForAuthors(shadowDOM);
                 this.addLogoutButtonListeners(shadowDOM, account);
             } else {
                 // invalid userDetails received - should never happen
@@ -644,19 +630,34 @@ class AuthButton extends HTMLElement {
         return (!!isOverwriteRequired || isOverwriteRequired === '') && isOverwriteRequired !== 'false';
     }
 
-    async removeEspaceMenuOptionWhenNotAuthor(shadowDOM) {
-        const espaceitem = !!shadowDOM && shadowDOM.getElementById('mylibrary-espace');
-        if (!espaceitem) {
-            return;
-        }
-
+    async addEspaceMenuOptionForAuthors(shadowDOM) {
+        const addEspaceMenuItem = () => {
+            const espaceMenuItemHtml = `
+        <li data-testid="mylibrary-espace" id="mylibrary-espace" role="menuitem" aria-disabled="false">
+            <a tabindex="0" data-analyticsid="mylibrary-menu-espace-dashboard" href="https://espace.library.uq.edu.au/dashboard" rel="noreferrer">
+                <svg width="24" height="26" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.09961 12.7431L6.64248 11.2003C6.94248 10.9003 7.45677 10.9003 7.79963 11.2003L8.7425 12.1431C9.0425 12.4431 9.55679 12.4431 9.89965 12.1431L12.1711 9.87169C12.4711 9.57168 12.9854 9.57168 13.3282 9.87169L15.0854 11.6288C15.3854 11.9288 15.8997 11.9288 16.2426 11.6288L18.9426 8.97168" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.8291 3.57129V4.77624" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.42844 4.77148H20.5714C21.0429 4.77148 21.4286 5.1572 21.4286 5.62863V17.1573C21.4286 17.6287 21.0429 18.0144 20.5714 18.0144H3.42844C2.95701 18.0144 2.57129 17.6287 2.57129 17.1573V5.62863C2.57129 5.1572 2.95701 4.77148 3.42844 4.77148Z" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 17.9717V20.5016" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.42773 22.4286L11.9992 20.5L14.5706 22.4286" stroke="#51247A" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><span>UQ eSpace dashboard</span></span>
+            </a>
+        </li>`;
+            const espaceTemplate = document.createElement('template');
+            espaceTemplate.innerHTML = espaceMenuItemHtml;
+            const menuSibling = shadowDOM.getElementById('room-bookings'); // insert just below room booking menu item
+            !!menuSibling &&
+                menuSibling.parentNode.insertBefore(espaceTemplate.content.cloneNode(true), menuSibling.nextSibling);
+        };
         return new UserAccount().get().then((userDetails) => {
             const isValidUser =
                 !!userDetails &&
                 userDetails.hasOwnProperty('status') &&
                 userDetails.status === apiLocale.USER_LOGGED_IN;
-            if (isValidUser) {
-                !canSeeEspace(userDetails) && espaceitem.remove();
+            if (isValidUser && canSeeEspace(userDetails)) {
+                addEspaceMenuItem();
             }
         });
     }
