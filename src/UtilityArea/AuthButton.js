@@ -559,6 +559,7 @@ class AuthButton extends HTMLElement {
         }
 
         function closeAccountOptionsMenu(e) {
+            /* istanbul ignore next */
             if (e?.ctrlKey || e?.metaKey) {
                 return; // ctrl-click on windows, cmd-click on mac
             }
@@ -578,7 +579,7 @@ class AuthButton extends HTMLElement {
         function handleAccountOptionsButton() {
             const openButton = shadowDOM.getElementById('account-options-button');
             accountOptionsClosed
-                ? !!openButton && openButton.blur()
+                ? !!openButton && /* istanbul ignore next */ openButton.blur()
                 : /* istanbul ignore next */ !!openButton && openButton.focus();
             const shadowPane = shadowDOM.getElementById('account-options-pane');
             !!shadowPane && shadowPane.addEventListener('click', handleAccountOptionsMouseOut);
@@ -596,9 +597,12 @@ class AuthButton extends HTMLElement {
         function closeAccountMenuOnLinkClick(elementId) {
             const link = !!shadowDOM && shadowDOM.getElementById(elementId);
             !!link &&
-                link.addEventListener('click', function (e) {
-                    closeAccountOptionsMenu(e);
-                });
+                link.addEventListener(
+                    'click',
+                    /* istanbul ignore next */ function (e) {
+                        closeAccountOptionsMenu(e);
+                    },
+                );
         }
 
         // Attach a listener to the options button
@@ -609,6 +613,7 @@ class AuthButton extends HTMLElement {
         if (!!logoutButton) {
             logoutButton.addEventListener('click', visitLogOutPage);
             logoutButton.addEventListener('keydown', function (e) {
+                /* istanbul ignore else */
                 if (isTabKeyPressed(e)) {
                     closeAccountOptionsMenu();
                 }

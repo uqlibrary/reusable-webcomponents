@@ -323,6 +323,28 @@ test.describe('Account menu button', () => {
             await expect(authButton.getByTestId('up-arrow')).not.toBeVisible();
             await expect(authButton.getByTestId('down-arrow')).toBeVisible();
         });
+        test('Tabbing from the logout item closes the menu', async ({ page, context }) => {
+            await context.clearCookies();
+            await context.addCookies([
+                { name: 'UQ_PROACTIVE_CHAT', value: 'hidden', path: '/', domain: 'localhost:8080' },
+            ]);
+            await visitPageforUser('uqstaff', page);
+
+            await openAccountDropdown(page);
+
+            const logoutButton = page.locator('uq-site-header').getByTestId('auth-button-logout');
+
+            // put focus on the logout button
+            await logoutButton.scrollIntoViewIfNeeded();
+            await expect(logoutButton).toBeVisible();
+            await logoutButton.focus();
+
+            // hit the tab key to tabout of the menu
+            await page.locator('body').press('Tab');
+
+            // the menu is closed
+            await expect(logoutButton).not.toBeVisible();
+        });
         test('arrows change when the account menu is open-closed', async ({ page }) => {
             await visitPageforUser('uqstaff', page);
             const authButton = page.locator('uq-site-header').locator('auth-button');
