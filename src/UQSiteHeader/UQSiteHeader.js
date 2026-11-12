@@ -103,13 +103,13 @@ class UQSiteHeader extends HTMLElement {
         this.uqReference = null;
 
         // Bindings
-        this.getLink = this.getLink.bind(this);
+        // this.getLink = this.getLink.bind(this);
         this.loadScript = this.loadScript.bind(this);
-        this.createDesktopHeaderItem = this.createDesktopHeaderItem.bind(this);
-        this.createMobileHeaderItem = this.createMobileHeaderItem.bind(this);
+        // this.createDesktopHeaderItem = this.createDesktopHeaderItem.bind(this);
+        // this.createMobileHeaderItem = this.createMobileHeaderItem.bind(this);
         this.setTitle = this.setTitle.bind(this);
         this.setSiteUrl = this.setSiteUrl.bind(this);
-        this.unhideMobileMenuButton = this.unhideMobileMenuButton.bind(this);
+        // this.unhideMobileMenuButton = this.unhideMobileMenuButton.bind(this);
 
         // Render the template
         const shadowDOM = this.attachShadow({ mode: 'open' });
@@ -118,6 +118,8 @@ class UQSiteHeader extends HTMLElement {
     }
 
     addClickListeners(shadowDOM) {
+        /* test in e2e, homepage */
+        /* istanbul ignore next */
         function resetBreadcrumbs() {
             const subsiteTitle = shadowDOM.getElementById('subsite');
             !!subsiteTitle && subsiteTitle.remove();
@@ -127,6 +129,8 @@ class UQSiteHeader extends HTMLElement {
         !!libraryTitleElement && libraryTitleElement.addEventListener('click', resetBreadcrumbs);
 
         function checkIfHomepage() {
+            /* test in e2e, homepage */
+            /* istanbul ignore next */
             if (window.location.pathname === '/') {
                 resetBreadcrumbs();
             }
@@ -134,6 +138,7 @@ class UQSiteHeader extends HTMLElement {
         window.addEventListener('popstate', checkIfHomepage);
 
         const links = shadowDOM.querySelectorAll('a');
+        /* istanbul ignore next */
         !!links && links.length > 0 && links.forEach((l) => l.addEventListener('click', (e) => sendClickToGTM(e)));
     }
 
@@ -158,11 +163,13 @@ class UQSiteHeader extends HTMLElement {
                     this.setSiteUrl(newValue);
 
                     break;
+                /* istanbul ignore next */
                 case 'secondleveltitle':
                     this.setSecondLevelTitle(newValue);
                     // this.SecondLevelBreadcrumbPropertyCount++;
 
                     break;
+                /* istanbul ignore next */
                 case 'secondlevelurl':
                     this.setSecondLevelUrl(newValue);
                     // this.SecondLevelBreadcrumbPropertyCount++;
@@ -186,6 +193,8 @@ class UQSiteHeader extends HTMLElement {
         !!siteTitleElement && !!newSiteTitle && (siteTitleElement.innerHTML = newSiteTitle);
     }
 
+    /* test in e2e, guides */
+    /* istanbul ignore next */
     setSecondLevelUrl(newSecondLevelURL) {
         const subsiteBreadcrumb =
             !!this.shadowRoot && this.shadowRoot.getElementById('secondlevel-site-breadcrumb-link');
@@ -195,6 +204,8 @@ class UQSiteHeader extends HTMLElement {
         !!subsiteBreadcrumb && !!newSecondLevelURL && (subsiteBreadcrumb.href = newSecondLevelURL);
     }
 
+    /* test in e2e, guides */
+    /* istanbul ignore next */
     setSecondLevelTitle(newSecondLevelTitle) {
         const breadcrumbNav = this.shadowRoot.getElementById('breadcrumb_nav');
         const subsiteListItem = !!breadcrumbNav && breadcrumbNav.querySelector('li#subsite');
@@ -221,6 +232,8 @@ class UQSiteHeader extends HTMLElement {
         }
     }
 
+    /* test in e2e, primo */
+    /* istanbul ignore next */
     markPrimoBreadcrumb(newSecondLevelTitle) {
         function currentPrimoEnvironmentId() {
             // matches function in exlibris-primo custom.js
@@ -276,51 +289,51 @@ class UQSiteHeader extends HTMLElement {
         );
     }
 
-    createMobileHeaderItem(linkPrimaryText, datatestid) {
-        const toggle1label = `Show ${linkPrimaryText} sub-navigation`;
-        const textOfToggle = document.createTextNode(toggle1label);
+    // createMobileHeaderItem(linkPrimaryText, datatestid) {
+    //     const toggle1label = `Show ${linkPrimaryText} sub-navigation`;
+    //     const textOfToggle = document.createTextNode(toggle1label);
+    //
+    //     const parentToggleSpan = document.createElement('span');
+    //     parentToggleSpan.setAttribute('class', 'visually-hidden');
+    //     parentToggleSpan.appendChild(textOfToggle);
+    //
+    //     const parentMobileToggle = document.createElement('button');
+    //     parentMobileToggle.setAttribute('class', 'uq-site-header__navigation__sub-toggle');
+    //     parentMobileToggle.setAttribute('data-testid', `${datatestid}-open`);
+    //     parentMobileToggle.setAttribute('data-analyticsid', `${datatestid}-open`);
+    //     parentMobileToggle.appendChild(parentToggleSpan);
+    //     return parentMobileToggle;
+    // }
 
-        const parentToggleSpan = document.createElement('span');
-        parentToggleSpan.setAttribute('class', 'visually-hidden');
-        parentToggleSpan.appendChild(textOfToggle);
+    // createDesktopHeaderItem(datatestid, linkTo, primaryText) {
+    //     const anchor = document.createElement('a');
+    //     anchor.setAttribute('data-testid', `${datatestid}-link`);
+    //     anchor.setAttribute('data-analyticsid', `${datatestid}-link`);
+    //     anchor.setAttribute('href', this.getLink(linkTo) || /* istanbul ignore next */ '');
+    //     anchor.setAttribute('aria-expanded', 'false');
+    //     anchor.setAttribute('aria-haspopup', 'true');
+    //     anchor.setAttribute('class', 'uq-site-header__navigation-link slide-menu__control');
+    //     const parentTextNode = document.createTextNode(primaryText);
+    //     anchor.appendChild(parentTextNode);
+    //     return anchor;
+    // }
 
-        const parentMobileToggle = document.createElement('button');
-        parentMobileToggle.setAttribute('class', 'uq-site-header__navigation__sub-toggle');
-        parentMobileToggle.setAttribute('data-testid', `${datatestid}-open`);
-        parentMobileToggle.setAttribute('data-analyticsid', `${datatestid}-open`);
-        parentMobileToggle.appendChild(parentToggleSpan);
-        return parentMobileToggle;
-    }
+    // // we either use the production link from the json,
+    // // or if we are on the drupal staging site, rewrite the url to be local to the staging site
+    // getLink(linkTo) {
+    //     const stagingDomain = 'library.stage.drupal.uq.edu.au';
+    //     const prodDomain = 'web.library.uq.edu.au';
+    //     const stagingLink = linkTo.replace(prodDomain, stagingDomain);
+    //     /* istanbul ignore next */
+    //     return window.location.hostname === stagingDomain ? stagingLink : linkTo;
+    // }
 
-    createDesktopHeaderItem(datatestid, linkTo, primaryText) {
-        const anchor = document.createElement('a');
-        anchor.setAttribute('data-testid', `${datatestid}-link`);
-        anchor.setAttribute('data-analyticsid', `${datatestid}-link`);
-        anchor.setAttribute('href', this.getLink(linkTo) || /* istanbul ignore next */ '');
-        anchor.setAttribute('aria-expanded', 'false');
-        anchor.setAttribute('aria-haspopup', 'true');
-        anchor.setAttribute('class', 'uq-site-header__navigation-link slide-menu__control');
-        const parentTextNode = document.createTextNode(primaryText);
-        anchor.appendChild(parentTextNode);
-        return anchor;
-    }
-
-    // we either use the production link from the json,
-    // or if we are on the drupal staging site, rewrite the url to be local to the staging site
-    getLink(linkTo) {
-        const stagingDomain = 'library.stage.drupal.uq.edu.au';
-        const prodDomain = 'web.library.uq.edu.au';
-        const stagingLink = linkTo.replace(prodDomain, stagingDomain);
-        /* istanbul ignore next */
-        return window.location.hostname === stagingDomain ? stagingLink : linkTo;
-    }
-
-    // the button has moved to uq-header :(
-    // sneaky fix: keep this button as a focus for uq-header to programmatically click to show the megamenu in mobile
-    unhideMobileMenuButton() {
-        // const button = !!this.shadowRoot && this.shadowRoot.getElementById('uq-site-header__navigation-toggle');
-        // !!button && (button.style.display = null);
-    }
+    // // the button has moved to uq-header :(
+    // // sneaky fix: keep this button as a focus for uq-header to programmatically click to show the megamenu in mobile
+    // unhideMobileMenuButton() {
+    //     // const button = !!this.shadowRoot && this.shadowRoot.getElementById('uq-site-header__navigation-toggle');
+    //     // !!button && (button.style.display = null);
+    // }
 
     loadScript() {
         // This loads the external JS file into the HTML head dynamically
