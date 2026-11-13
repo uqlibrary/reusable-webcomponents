@@ -82,7 +82,6 @@ class TrainingDetail extends HTMLElement {
     set data(eventData) {
         this._eventData = eventData;
 
-        this.setupEmailRegistration();
         this.setEventDetails();
         // this.setEventSummary();
         this.setEventLocation();
@@ -218,17 +217,6 @@ class TrainingDetail extends HTMLElement {
         !!eventDetailsData && !!eventDetailsDom && (eventDetailsDom.innerHTML = eventDetailsData);
     }
 
-    // this seems never to be displayed?
-    // setEventSummary() {
-    //     let eventSummaryData = this.data.summary;
-    //
-    //     eventSummaryData = eventSummaryData.replace('\n', '<br />');
-    //
-    //
-    //     const eventSummaryDom = this.shadowRoot.getElementById('eventSummary');
-    //     !!eventSummaryData && !!eventSummaryDom && (eventSummaryDom.innerText = eventSummaryData);
-    // }
-
     setBookingText() {
         const placesRemaining = this.data.placesRemaining;
         const bookingTextDom = this.shadowRoot.getElementById('bookingText');
@@ -266,61 +254,6 @@ class TrainingDetail extends HTMLElement {
             const venueNameElement = document.createTextNode(locationLabel);
             locationdetails.appendChild(venueNameElement);
         }
-    }
-
-    setupEmailRegistration() {
-        const userID = this.data.userId || false;
-        const userName = this.data.userName || false;
-
-        const registrationBlockForNonUQDom = this.shadowRoot.getElementById('registrationBlockForNonUQ');
-
-        // shows for logged out people and em users
-        const showRegistrationForNonUQ = !userID || (!!userID && !!userName && userID.match(/^em/) !== null);
-        if (!!registrationBlockForNonUQDom && !showRegistrationForNonUQ) {
-            registrationBlockForNonUQDom.style.display = 'none';
-            return;
-        }
-
-        const registrationEmail = 'training@library.uq.edu.au';
-        const emailEnquiryLink = this.shadowRoot.getElementById('emailEnquiry');
-        /* istanbul ignore next */
-        if (!emailEnquiryLink) {
-            return;
-        }
-        emailEnquiryLink.setAttribute('href', this.getEmailEnquiryHref(registrationEmail));
-        emailEnquiryLink.innerText = registrationEmail;
-    }
-
-    getEmailEnquiryHref(registrationEmail) {
-        const eventNameData = this.data.name || /* istanbul ignore next */ '';
-        const eventIdData = this.data.id || /* istanbul ignore next */ '';
-        const eventStartDateData = this.data.start || /* istanbul ignore next */ '';
-        const userID = this.data.userId || /* istanbul ignore next */ '';
-        const userName = this.data.userName || /* istanbul ignore next */ '';
-        const userEmail = this.data.userEmail || /* istanbul ignore next */ '';
-
-        let mailText = 'mailto:' + registrationEmail + '?';
-        mailText += '&subject=Expression of interest for event';
-        mailText += "&body=Hi, %0D%0AI'd like to participate in the following training event: %0D%0A%0D%0A";
-        mailText += 'Event Id: ' + eventIdData + '%0D%0A';
-        mailText += 'Event Title: ' + eventNameData + '%0D%0A';
-
-        const optionHours = { hour: 'numeric', minute: 'numeric', timeZone: 'Australia/Brisbane' };
-        mailText +=
-            'Event Date: ' +
-            this.formatDate(this.data.start) +
-            ' at ' +
-            this.formatTime(this.data.start, optionHours) +
-            ' (' +
-            eventStartDateData +
-            ')' +
-            '%0D%0A';
-        mailText += 'Username: ' + userID + '%0D%0A';
-        mailText += 'Name: ' + userName + '%0D%0A';
-        mailText += 'Email: ' + userEmail + '%0D%0A';
-        mailText += '%0D%0A%0D%0AThank you' + ',%0D%0A' + userName;
-
-        return mailText;
     }
 
     /**
