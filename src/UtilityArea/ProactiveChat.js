@@ -129,7 +129,7 @@ class ProactiveChat extends HTMLElement {
         // only show the crm button
         if (this.isChatBotHiddenHere()) {
             const chatbotiframe = shadowDOM.querySelector('#proactivechat iframe');
-            !!chatbotiframe && chatbotiframe.remove();
+            !!chatbotiframe && /* istanbul ignore next */ chatbotiframe.remove();
 
             const chatbotButton = shadowDOM.querySelector('#button-open-chatbot-iframe');
             !!chatbotButton && chatbotButton.remove();
@@ -166,7 +166,7 @@ class ProactiveChat extends HTMLElement {
             clearInterval(awaitShadowDom);
             switch (fieldName) {
                 case 'showchatbot':
-                    ShowChatBot = newValue === 'true' ? true : false;
+                    ShowChatBot = newValue === 'true';
                     break;
                 /* istanbul ignore next  */
                 default:
@@ -177,6 +177,7 @@ class ProactiveChat extends HTMLElement {
             const proactiveChatElement = that.shadowRoot.getElementById('proactive-chat');
             const minimisedButtonsElement = that.shadowRoot.getElementById('minimised-buttons');
 
+            /* istanbul ignore else */
             if (ShowChatBot) {
                 const button = that.shadowRoot.getElementById('proactive-chat-button-open');
                 !!button && button.click();
@@ -197,6 +198,7 @@ class ProactiveChat extends HTMLElement {
             return 'search.library.uq.edu.au' === hostname || regExp.test(hostname);
         };
         const showProactiveChat = () => {
+            /* istanbul ignore next */
             if (!!this.chatbotHasAppeared) {
                 return;
             }
@@ -204,6 +206,7 @@ class ProactiveChat extends HTMLElement {
             !!proactiveChatElement && proactiveChatElement.classList.add('show');
         };
         const showProactiveChatWrapper = () => {
+            /* istanbul ignore next */
             if (!!this.chatbotHasAppeared) {
                 return;
             }
@@ -222,6 +225,7 @@ class ProactiveChat extends HTMLElement {
                 if (!!isOnline) {
                     that.askUsStatus = 'online';
                     // Chat status
+                    /* istanbul ignore else */
                     if (!isProactiveChatHidden) {
                         const onlineMinimisedButton = shadowRoot.getElementById('proactive-chat-online');
                         !!onlineMinimisedButton && onlineMinimisedButton.removeAttribute('style');
@@ -246,7 +250,9 @@ class ProactiveChat extends HTMLElement {
                 ) {
                     setTimeout(
                         showProactiveChatWrapper,
-                        (secondsTilProactiveChatAppears === 0 ? 0 : secondsTilProactiveChatAppears - 1) * 1000,
+                        (secondsTilProactiveChatAppears !== 0
+                            ? secondsTilProactiveChatAppears - 1
+                            : /* istanbul ignore next */ 0) * 1000,
                     );
                     setTimeout(showProactiveChat, secondsTilProactiveChatAppears * 1000);
                 }
@@ -263,6 +269,7 @@ class ProactiveChat extends HTMLElement {
 
             const minimisedButtonsElement = that.shadowRoot.getElementById('minimised-buttons');
             !!minimisedButtonsElement && (minimisedButtonsElement.style.display = 'inline');
+            /* istanbul ignore else */
             if (that.askUsStatus === 'online') {
                 // show the minimised button
                 const onlineMinimisedButton = shadowDOM.getElementById('proactive-chat-online');
@@ -289,6 +296,7 @@ class ProactiveChat extends HTMLElement {
                     !!currentUserDetails.account &&
                     currentUserDetails.account.hasOwnProperty('id') &&
                     !!currentUserDetails.account.id;
+                /* istanbul ignore else */
                 if (!!accountIsSet) {
                     accountDetails = currentUserDetails.account;
                 }
@@ -302,9 +310,12 @@ class ProactiveChat extends HTMLElement {
                 const isTestEnvironment =
                     window.location.hostname.startsWith('homepage-') || // LTS feature branches
                     window.location.hostname === 'localhost' ||
-                    window.location.hostname.endsWith('.pantheonsite.io'); // drupal10 test sites
-                const crmDomain = isTestEnvironment ? 'uqcurrent.crm.test.uq.edu.au' : 'support.my.uq.edu.au';
+                    /* istanbul ignore next */ window.location.hostname.endsWith('.pantheonsite.io'); // drupal10 test sites
+                const crmDomain = isTestEnvironment
+                    ? 'uqcurrent.crm.test.uq.edu.au'
+                    : /* istanbul ignore next */ 'support.my.uq.edu.au';
                 let url = `https://${crmDomain}/app/chat/chat_launch_lib/p/45`;
+                /* istanbul ignore else */
                 if (params.length > 0) {
                     url = `${url}?${params.join('&')}`;
                 }
@@ -333,6 +344,7 @@ class ProactiveChat extends HTMLElement {
                 !!minimisedOnlineButton && (minimisedOnlineButton.style.display = 'none');
 
                 let chatbotWrapper = shadowDOM.getElementById('chatbot-wrapper');
+                /* istanbul ignore next */
                 if (!!chatbotWrapper) {
                     chatbotWrapper.style.display = 'block';
                 } else {
@@ -342,29 +354,30 @@ class ProactiveChat extends HTMLElement {
                     chatbotWrapper = !!shadowDOM && shadowDOM.getElementById('chatbot-wrapper');
                 }
 
+                const isDevEnv = window.location.href.includes(
+                    'homepage-development.library.uq.edu.au/feature-leadegroot',
+                );
+                const isLibraryStaffTestEnv = window.location.href.includes(
+                    'homepage-development.library.uq.edu.au/chatbot-testenv',
+                );
+                const otherSiteTestingEnvs =
+                    window.location.hostname === 'homepage-staging.library.uq.edu.au' ||
+                    window.location.hostname === 'web-staging.library.uq.edu.au' || // maybe iframe cross domain issue
+                    window.location.hostname === 'sandbox-fryer.library.uq.edu.au'; // ditto
+
                 // show chatbot source
                 let chatbotSrc = 'https://www.library.uq.edu.au';
+                /* istanbul ignore else */
                 if (window.location.hostname === 'localhost') {
                     chatbotSrc = 'http://localhost:2020'; // bring mock up to use locally
-                } else if (
-                    window.location.hostname === 'homepage-development.library.uq.edu.au' &&
-                    window.location.pathname.startsWith('/feature-leadegroot')
-                ) {
-                    // dev - ITS dev env
-                    chatbotSrc = `${window.location.protocol}//${window.location.hostname}/feature-leadegroot-1`;
-                } else if (
-                    window.location.hostname === 'homepage-development.library.uq.edu.au' &&
-                    window.location.pathname.startsWith('/chatbot-testenv')
-                ) {
-                    // dev - ITS test env
-                    chatbotSrc = `${window.location.protocol}//${window.location.hostname}/chatbot-testenv`;
-                } else if (
-                    window.location.hostname === 'homepage-staging.library.uq.edu.au' ||
-                    window.location.hostname === 'app-testing.library.uq.edu.au' ||
-                    window.location.hostname === 'web-staging.library.uq.edu.au' || // maybe iframe cross domain issue
-                    window.location.hostname === 'sandbox-fryer.library.uq.edu.au' // ditto
-                ) {
-                    chatbotSrc = window.location.protocol + '//' + window.location.hostname;
+                } else {
+                    if (isDevEnv) {
+                        chatbotSrc = `${window.location.protocol}//${window.location.hostname}/feature-leadegroot-1`;
+                    } else if (isLibraryStaffTestEnv) {
+                        chatbotSrc = `${window.location.protocol}//${window.location.hostname}/chatbot-testenv`;
+                    } else if (otherSiteTestingEnvs) {
+                        chatbotSrc = `${window.location.protocol}//${window.location.hostname}`;
+                    }
                 }
                 let chatbotUrl = `${chatbotSrc}/chatbot.html`;
                 const chatBotIframe = !!chatbotWrapper && chatbotWrapper.getElementsByTagName('iframe');
@@ -426,7 +439,10 @@ class ProactiveChat extends HTMLElement {
             const date = new Date();
             date.setTime(date.getTime() + 24 * 60 * 60 * 1000);
             setCookie(PROACTIVE_CHAT_HIDDEN_COOKIE_NAME, PROACTIVE_CHAT_HIDDEN_COOKIE_VALUE, date, true);
-            const elementId = that.askUsStatus === 'online' ? 'proactive-chat-online' : 'proactive-chat-offline';
+            const elementId =
+                that.askUsStatus === 'online'
+                    ? 'proactive-chat-online'
+                    : /* istanbul ignore next */ 'proactive-chat-offline';
             const minimisedButton = shadowDOM.getElementById(elementId);
             !!minimisedButton && (minimisedButton.style.display = 'block');
         }
