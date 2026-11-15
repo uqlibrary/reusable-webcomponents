@@ -1059,6 +1059,16 @@ test.describe('Training', () => {
             // tabs to next field
             await page.keyboard.press('Tab');
             await expect(trainingFilter.getByTestId('training-filter-location-container').first()).toBeFocused();
+
+            await expect(trainingFilter.getByTestId('training-filter-location-select-0')).not.toBeVisible();
+            await page.keyboard.press('Enter');
+            await expect(trainingFilter.getByTestId('training-filter-location-select-0')).toBeVisible();
+
+            // back shift to the keyword field to demonstrate back-tab works
+            await page.keyboard.press('Shift+Tab');
+            await expect(trainingFilter.getByTestId('training-filter-clear-keyword')).toBeFocused();
+            // the drop down has closed
+            await expect(trainingFilter.getByTestId('training-filter-location-select-0')).not.toBeVisible();
         });
         test('the user can use the keyboard to open and close the campus dropdown ', async ({ page }) => {
             const trainingElement = page.getByTestId('test-with-filter');
@@ -1082,7 +1092,7 @@ test.describe('Training', () => {
 
             await openTheByLocationDropdownByKeyboard(trainingFilterElement, page);
 
-            // arrow up and down robustly working (its actually easy to muck this up, so maintain, despite it seeming overkill)
+            // arrow up and down robustly working (its actually easy to muck up the implementation, so maintain, despite it seeming overkill)
             // await trainingFilterElement.getByTestId('training-filter-location-label').focus();
             await page.keyboard.press('ArrowDown');
             await expect(trainingFilterElement.getByTestId('training-filter-location-select-0')).toBeFocused();

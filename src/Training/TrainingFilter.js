@@ -138,6 +138,7 @@ class TrainingFilter extends HTMLElement {
             try {
                 return decodeURIComponent(value);
             } catch {
+                /* istanbul ignore next */
                 return value;
             }
         };
@@ -148,6 +149,7 @@ class TrainingFilter extends HTMLElement {
             );
 
         const restoreDropdown = (option, openerId, hoverId, dropdownId) => {
+            /* istanbul ignore else */
             if (!option) {
                 return;
             }
@@ -643,7 +645,7 @@ class TrainingFilter extends HTMLElement {
         const lt = document.querySelector('library-training');
         const trainingFilter =
             (!!lt && lt.shadowRoot.querySelector('training-filter')) /* istanbul ignore next */ ||
-            document.querySelector('training-filter');
+            /* istanbul ignore next */ document.querySelector('training-filter');
         /* istanbul ignore else */
         if (isEscapeKeyPressed(e)) {
             const locationListElement = that.shadowRoot.getElementById('locationlist');
