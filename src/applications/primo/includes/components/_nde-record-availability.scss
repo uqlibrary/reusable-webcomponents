@@ -41,6 +41,9 @@ nde-record-availability {
       .mdc-button__label {
         text-decoration: none;
       }
+      .light-text {
+        font-weight: 400;
+      }
       &:hover {
         .mdc-button__label {
           text-decoration: underline;
@@ -70,6 +73,11 @@ nde-record-availability {
     mat-icon {
       // move the icon down a titch
       margin-top: 2px;
+    }
+  }
+  nde-physical-availability-line {
+    mat-icon.mat-icon:has(+ button) {
+      display: none;
     }
   }
 }
