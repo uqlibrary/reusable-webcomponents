@@ -3,7 +3,7 @@
     nde-results-range {
       min-width: 70px;
       .number-of-results {
-        color: var(--uq-main-purple);
+        color: var(--uq-body-copy);
         font-size: 1rem;
         &:after {
           content: " | ";
@@ -12,7 +12,7 @@
       }
     }
     & > div {
-      --lightBG: var(--uq-colour-purple-50);
+      --lightBG: var(--uq-panel-background);
     }
     .results-top-bar-container {
       border-radius: var(--uq-border-radius) var(--uq-border-radius) 0 0 !important;
