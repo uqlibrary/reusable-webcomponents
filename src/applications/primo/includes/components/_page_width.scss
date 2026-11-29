@@ -9,21 +9,6 @@ div.header-container {
     button[aria-haspopup="menu"] {
       margin-right: -24px
     }
-    @media (max-width: 387px) {
-      button[aria-haspopup="menu"] {
-        margin-top: -270px;
-      }
-    }
-    @media (max-width: 294px) {
-      button[aria-haspopup="menu"] {
-        margin-top: -320px;
-      }
-    }
-    @media (max-width: 708px) and (min-width: 708px) { /* wow, because the CA is jumping in height, this needs tweaking!! */
-      button[aria-haspopup="menu"] {
-        margin-top: -215px;
-      }
-    }
   }
 }
 div.header-container {
