@@ -1,0 +1,16 @@
+nde-full-display-error-page {
+  /* hide big icon on "no results" & "record not found" pages */
+  mat-icon {
+    display: none;
+  }
+  /* END hide big icon on "no results" page */
+
+  /* style error page login prompt */
+  .second-line:has(nde-login) {
+    background-color: var(--uq-background-alert-info);
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+    padding-inline: 1rem;
+  }
+  /* END style error page login prompt */
+}
