@@ -210,15 +210,20 @@ body.custom-nde-theme {
   /* END move the "too many main menu items" overflow popup down, to match OTB position against the main menu */
 
   /* move the account button into the site header */
+  body {
+    position: relative;
+  }
   button.user-area-btn {
-    margin-top: -165px;
-    @media (max-width: 707px) {
-      margin-top: -215px;
+    position: absolute;
+    top: 139px;
+    right: 33px;
+    @media (max-width: 1024px) {
+      top: 77px;
     }
   }
   /* END move the account button into the site header */
 
-  /* Login button icon is a bit too bright, compared to other icons */
+  /* Login button icon in account menu is a bit too bright, compared to other icons */
   [aria-label=" Log In"] svg {
     opacity: 60%;
   }
