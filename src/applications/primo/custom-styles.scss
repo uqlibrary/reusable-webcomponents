@@ -84,6 +84,8 @@ body.custom-nde-theme {
 
   @import 'includes/components/nde-full-display-details.scss';
 
+  @import 'includes/components/nde-full-display-error-page.scss';
+
   @import 'includes/components/nde-general-search-header.scss';
 
   @import 'includes/components/nde-get-it';
@@ -331,15 +333,6 @@ body.custom-nde-theme {
   }
   /* END style "did you mean" div as alert  */
 
-  /* style error page login prompt */
-  nde-full-display-error-page .second-line:has(nde-login) {
-    background-color: var(--uq-background-alert-info);
-    margin-bottom: 1rem;
-    margin-top: 0.5rem;
-    padding-inline: 1rem;
-  }
-  /* END style error page login prompt */
-
   /* style sidebar Search Inside box */
   nde-search-within-journal .search-within-journal-search-bar:has(form) {
     background-color: #fff;
@@ -383,14 +376,6 @@ body.custom-nde-theme {
     margin-bottom: 50px; // "50px" taken from spacing on homepage
   }
   /* END let the page breathe */
-
-  /* hide big icon on "no results" & "record not found" pages */
-  nde-full-display-error-page {
-    mat-icon {
-      display: none;
-    }
-  }
-  /* END hide big icon on "no results" page */
 
   /* hide big icon on "no results" page */
   nde-search-no-results {
