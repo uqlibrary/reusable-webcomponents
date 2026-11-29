@@ -1,4 +1,11 @@
 nde-full-display-error-page {
+  .mat-title-large {
+    color: var(--uq-heading-color);
+  }
+  span {
+    color: var(--uq-body-copy);
+  }
+
   /* hide big icon on "no results" & "record not found" pages */
   mat-icon {
     display: none;
