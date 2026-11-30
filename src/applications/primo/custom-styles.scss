@@ -230,10 +230,16 @@ body.custom-nde-theme {
   }
   button.user-area-btn {
     position: absolute;
-    top: 139px;
     right: 33px;
+    top: 128px;
+    &:has(.loggedout) {
+      top: 136px;
+    }
     @media (max-width: 1024px) {
-      top: 77px;
+      top: 69px;
+      &:has(.loggedout) {
+        top: 77px;
+      }
     }
   }
   /* END move the account button into the site header */
