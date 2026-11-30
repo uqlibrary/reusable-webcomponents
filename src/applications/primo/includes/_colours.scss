@@ -951,37 +951,38 @@ body.custom-nde-theme {
                       }
                     }
                   }
-                &.reset {
-                  span.mdc-button__label {
-                    text-decoration: underline;
-                  }
-                }
-                &.cancel-dialog-btn {
-                  border: var(--uq-button-border);
-                  span.mdc-button__label {
-                    color: #fff;
-                  }
-                  &:hover {
-                    background-color: #fff;
-                    text-decoration: underline;
+                  &.reset {
                     span.mdc-button__label {
-                      color: var(--uq-main-purple);
+                      text-decoration: underline;
                     }
                   }
-                }
-                &.back-dialog-btn { // tertiary
-                  span.mdc-button__label {
-                    text-decoration: underline;
+                  &.cancel-dialog-btn {
+                    border: var(--uq-button-border);
+                    span.mdc-button__label {
+                      color: #fff;
+                    }
+                    &:hover {
+                      background-color: #fff;
+                      text-decoration: underline;
+                      span.mdc-button__label {
+                        color: var(--uq-main-purple);
+                      }
+                    }
                   }
-                }
-                &.advanced-search-btn-home-page {
-                  span.mdc-button__label {
-                    color: #fff;
+                  &.back-dialog-btn { // tertiary
+                    span.mdc-button__label {
+                      text-decoration: underline;
+                    }
                   }
-                  &:hover {
-                    .mdc-button__label {
-                      background-color: #fff !important;
-                      color: var(--uq-main-purple) !important;
+                  &.advanced-search-btn-home-page {
+                    span.mdc-button__label {
+                      color: #fff;
+                    }
+                    &:hover {
+                      .mdc-button__label {
+                        background-color: #fff !important;
+                        color: var(--uq-main-purple) !important;
+                      }
                     }
                   }
                 }
