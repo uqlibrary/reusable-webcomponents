@@ -7,6 +7,9 @@ nde-main-menu {
   }
   .selected-page {
     text-decoration: none;
-    color: var(--uq-colour-black);
+    span.mdc-button__label span {
+      text-decoration: none;
+      color: var(--uq-body-copy);
+    }
   }
 }
