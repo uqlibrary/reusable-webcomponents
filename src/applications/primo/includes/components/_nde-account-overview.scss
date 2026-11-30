@@ -38,6 +38,44 @@ nde-account-overview {
     }
   }
 
+  nde-favorites-overview {
+    p.favorite-card-record-author {
+      margin-bottom: 0;
+    }
+    mat-divider {
+      margin-block: 0.5rem;
+    }
+  }
+
+  /* eg account > over view > panels */
+  nde-favorites-overview,
+  nde-saved-searches-overview,
+  nde-search-history-overview {
+    h2,
+    h3 {
+      color: var(--uq-heading-color);
+    }
+    a:has(> span){
+      &:not(:has(span:nth-of-type(2))) {
+        --uql-button-style-type: thirtyone;
+        &:hover {
+          span {
+            background-color: #51247a;
+            color: #fff;
+          }
+        }
+      }
+    }
+    time {
+      color: var(--uq-body-copy);
+    }
+    mat-card {
+      p {
+        color: var(--uq-body-copy);
+      }
+    }
+  }
+
   nde-loans-overview,
   nde-requests-overview,
   nde-favorites-overview,
@@ -45,19 +83,41 @@ nde-account-overview {
   nde-search-history-overview {
     mat-card {
       padding-bottom: 1rem;
-    }
-    mat-card-header {
-      padding: 1rem 1rem 0;
-    }
-    mat-card-footer {
-      position: absolute;
-      top: 0.5rem;
-      right: 0;
+      mat-card-header {
+        padding: 1rem 1rem 0;
+        h2 {
+          color: var(--uq-heading-color);
+        }
+      }
+      mat-card-content {
+        h3 {
+          color: var(--uq-heading-color);
+        }
+        span {
+          color: var(--uq-body-copy);
+        }
+      }
+      mat-card-footer {
+        position: absolute;
+        top: 0.5rem;
+        right: 0;
+      }
     }
   }
   nde-fines-overview {
     mat-card-header {
       padding: 1rem 1rem 0;
+    }
+    mat-card-content {
+      h3 {
+        div {
+          color: var(--uq-heading-color);
+          --primary-500: var(--uq-heading-color);
+        }
+      }
+      p {
+        color: var(--uq-body-copy);
+      }
     }
     mat-card-footer a[data-qa="fines-view-all-btn"] {
       position: absolute;
