@@ -216,15 +216,6 @@ nde-account {
     }
   }
 
-  nde-favorites-overview {
-    p.favorite-card-record-author {
-      margin-bottom: 0;
-    }
-    mat-divider {
-      margin-block: 0.5rem;
-    }
-  }
-
   nde-personal-info {
     nde-personal-settings  mat-card-title,
     nde-personal-details  mat-card-title.mat-mdc-card-title {
