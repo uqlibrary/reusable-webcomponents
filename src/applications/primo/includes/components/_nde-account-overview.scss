@@ -96,6 +96,9 @@ nde-account-overview {
         span {
           color: var(--uq-body-copy);
         }
+        a span {
+          color: var(--uq-main-purple);
+        }
       }
       mat-card-footer {
         position: absolute;
