@@ -934,35 +934,49 @@ body.custom-nde-theme {
                     }
                   }
 
-                  // overrides
-                  &.reset {
-                    span.mdc-button__label {
-                      text-decoration: underline;
-                    }
-                  }
-
-                  &.cancel-dialog-btn {
-                    border: var(--uq-button-border);
+                // overrides
+                &[aria-label="Send"] {
                     span.mdc-button__label {
                       color: #fff;
                     }
+                    width: 10rem;
+                    margin-inline: auto;
                     &:hover {
+                      width: 10rem;
+                      margin-inline: auto;
                       background-color: #fff;
-                      text-decoration: underline;
+                      border: 2px solid var(--uq-main-purple);
                       span.mdc-button__label {
                         color: var(--uq-main-purple);
                       }
                     }
                   }
-                  &.back-dialog-btn { // tertiary
+                &.reset {
+                  span.mdc-button__label {
+                    text-decoration: underline;
+                  }
+                }
+                &.cancel-dialog-btn {
+                  border: var(--uq-button-border);
+                  span.mdc-button__label {
+                    color: #fff;
+                  }
+                  &:hover {
+                    background-color: #fff;
+                    text-decoration: underline;
                     span.mdc-button__label {
-                      text-decoration: underline;
+                      color: var(--uq-main-purple);
                     }
                   }
-                  &.advanced-search-btn-home-page {
-                    span.mdc-button__label {
-                      color: #fff;
-                    }
+                }
+                &.back-dialog-btn { // tertiary
+                  span.mdc-button__label {
+                    text-decoration: underline;
+                  }
+                }
+                &.advanced-search-btn-home-page {
+                  span.mdc-button__label {
+                    color: #fff;
                   }
                   &:hover {
                     .mdc-button__label {
@@ -1198,6 +1212,14 @@ body.custom-nde-theme {
           &.cancel-dialog-btn {
             span.mdc-button__label {
               color: #fff;
+            }
+          }
+          &[aria-label="Send"] {
+            max-width: 10rem;
+            margin-inline: auto;
+            span.mdc-button__label {
+              color: #fff;
+              text-decoration: none;
             }
           }
           &.request-button, // "Place a resource delivery request" button on full results Requests panel
