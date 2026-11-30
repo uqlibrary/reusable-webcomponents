@@ -56,7 +56,7 @@ uql-course-reading-list-sidebar-panel {
             opacity: 1;
           }
         }
-        &:focus {
+        &:focus-visible {
           outline: 2px solid blue;
         }
         &.noneHidden {
