@@ -54,6 +54,7 @@ nde-account {
         transition: color .2s ease-out, text-decoration .2s ease-out, background-color .2s ease-out, -webkit-text-decoration .2s ease-out;
         margin-top: -0.50rem;
         height: 3.75rem;
+        border-bottom: 1px solid var(--uq-colour-grey-500);
         border-radius: 0 !important;
         color: var(--uq-colour-black);
         &.active-link {
