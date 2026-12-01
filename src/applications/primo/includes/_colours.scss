@@ -976,6 +976,7 @@ body.custom-nde-theme {
                   &[aria-label="Send"] {
                     span.mdc-button__label {
                       color: #fff;
+                      text-decoration: none;
                     }
                     width: 10rem;
                     margin-inline: auto;
@@ -986,6 +987,7 @@ body.custom-nde-theme {
                       border: 2px solid var(--uq-main-purple);
                       span.mdc-button__label {
                         color: var(--uq-main-purple);
+                        text-decoration: underline;
                       }
                     }
                   }
@@ -1113,8 +1115,8 @@ body.custom-nde-theme {
     }
     text-decoration: underline;
     &:hover {
-        background-color: var(--uq-main-purple);
-        color: #fff;
+      background-color: var(--uq-main-purple);
+      color: #fff;
     }
   }
 
@@ -1300,7 +1302,7 @@ body.custom-nde-theme {
               font-weight: 400;
             }
           }
-         &.advanced-search-btn-home-page {
+          &.advanced-search-btn-home-page {
             span.mdc-button__label {
               color: #fff;
             }
