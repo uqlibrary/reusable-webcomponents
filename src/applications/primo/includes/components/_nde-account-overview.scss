@@ -98,16 +98,30 @@ nde-account-overview div.overview-cards div.account-card-wrapper {
       mat-card-content.mat-mdc-card-content {
         h3 {
           color: var(--uq-heading-color);
+          font-weight: 400;
+          font-size: 1rem;
         }
         span {
           color: var(--uq-body-copy);
           font-weight: 400;
+        }
+        div.no-items-to-display {
+          p {
+            color: var(--uq-body-copy);
+          }
         }
       }
       mat-card-footer {
         position: absolute;
         top: 0.5rem;
         right: 0;
+      }
+    }
+  }
+  nde-favorites-overview {
+    mat-card-content.mat-mdc-card-content {
+      h3.favorites-card-record-type {
+        font-size: var(--uql-fontsize-body-small) !important;
       }
     }
   }
