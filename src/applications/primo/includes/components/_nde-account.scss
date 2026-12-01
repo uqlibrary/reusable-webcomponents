@@ -3,6 +3,12 @@ nde-account {
   --layout-sidebar-width-drupal-sidebar: 261px;
   --mdc-text-button-label-text-tracking: 0.16px;
 
+  nde-no-results {
+    .no-record-found span {
+      color: var(--uq-body-copy);
+    }
+  }
+
   div.account-menu-container ul {
     width: var(--layout-sidebar-width-drupal-sidebar) !important;
     gap: 0;
@@ -97,6 +103,10 @@ nde-account {
   }
   /* END common headings on each panel */
 
+  nde-account-results-range span.number-of-results {
+    color: var(--uq-body-copy);
+  }
+
   /* the dot on the Loans item should not hover to blank */
   a.mdc-button {
     // mat-icon > span within this is the little red dot on some sidebar icons
@@ -164,6 +174,7 @@ nde-account {
   nde-fines {
     h2.mat-body-medium {
       --sys-body-medium: var(--uq-body-copy); // not a heading, just a fine balance
+      color: var(--uq-body-copy); // not a heading, just a fine balance
     }
     nde-fine-item {
       h3 {
@@ -186,6 +197,9 @@ nde-account {
   nde-blocks {
     .block-item {
       --lightBG: var(--uq-panel-background);
+    }
+    span {
+      color: var(--uq-body-copy);
     }
   }
   /* END style account message display blocks */
