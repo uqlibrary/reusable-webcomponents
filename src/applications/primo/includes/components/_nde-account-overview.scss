@@ -1,19 +1,3 @@
-/* lots of little bits from the account page can go here - if one gets big, extract to its own file */
-nde-fines-overview {
-  .fines-balance {
-    background-color: var(--uq-colour-warning-50);
-    padding: 1rem;
-    color: var(--uq-body-copy) !important;
-    padding-left: 2.5rem;
-    margin-top: 0.5rem;
-    &:before {
-      @include uqBkgIconProperties();
-      background-image: var(--uq-icon--warning);
-      left: 30px;
-    }
-  }
-}
-
 // the loans overview and loans area have orange dots for "items who are due a few weeks out" */
 nde-account-section-item-container, nde-loans-overview {
   .mat-icon.due-warning-icon-color svg path {
@@ -21,190 +5,234 @@ nde-account-section-item-container, nde-loans-overview {
   }
 }
 
-nde-account-overview div.overview-cards div.account-card-wrapper {
-
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  .cards-row {
-    gap: 1.5rem;
-    .cards-column {
-      gap: 1.5rem
-    }
-  }
-  div.account-card-wrapper mat-card.mat-mdc-card mat-card-content.mat-mdc-card-content {
-    * {
-      font-size: 1rem !important;
-    }
-  }
-
-
-  nde-favorites-overview {
-    p.favorite-card-record-author {
-      margin-bottom: 0;
-    }
-    mat-divider {
-      margin-block: 0.5rem;
-    }
-  }
-
-  /* eg account > over view > panels */
-  nde-favorites-overview,
-  nde-saved-searches-overview,
-  nde-search-history-overview {
-    h2,
-    h3 {
-      color: var(--uq-heading-color);
-    }
-    a:has(> span){
-      &:not(:has(span:nth-of-type(2))) {
-        --uql-button-style-type: thirtyone;
-        &:hover {
-          span {
-            background-color: #51247a;
-            color: #fff;
-          }
-        }
-      }
-    }
-    time {
+nde-account-overview {
+  nde-notification {
+    span.notification-text {
       color: var(--uq-body-copy);
     }
-    mat-card.mat-mdc-card {
-      p {
-        color: var(--uq-body-copy);
-      }
-      mat-card-content.mat-mdc-card-content {
-        a span {
-          color: var(--uq-main-purple);
-        }
-      }
-    }
   }
 
-  nde-loans-overview,
-  nde-requests-overview,
-  nde-favorites-overview,
-  nde-saved-searches-overview,
-  nde-search-history-overview {
-    mat-card.mat-mdc-card {
-      padding-bottom: 1rem;
-      mat-card-header {
-        padding: 1rem 1rem 0;
-        h2 {
-          color: var(--uq-heading-color);
-          --sys-on-background: var(--uq-heading-color);
-        }
-      }
-      mat-card-content.mat-mdc-card-content {
-        h3 {
-          color: var(--uq-heading-color);
-          font-weight: 400;
-          font-size: 1rem;
-        }
-        span {
-          color: var(--uq-body-copy);
-          font-weight: 400;
-        }
-        div.no-items-to-display {
-          p {
-            color: var(--uq-body-copy);
-          }
-        }
-      }
-      mat-card-footer {
-        position: absolute;
-        top: 0.5rem;
-        right: 0;
+  div.overview-cards div.account-card-wrapper {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+
+    .cards-row {
+      gap: 1.5rem;
+
+      .cards-column {
+        gap: 1.5rem
       }
     }
-  }
-  nde-favorites-overview {
-    mat-card-content.mat-mdc-card-content {
-      h3.favorites-card-record-type {
-        font-size: var(--uql-fontsize-body-small) !important;
+
+    div.account-card-wrapper mat-card.mat-mdc-card mat-card-content.mat-mdc-card-content {
+      * {
+        font-size: 1rem !important;
       }
     }
-  }
-  nde-fines-overview {
-    mat-card-header {
-      padding: 1rem 1rem 0;
+
+
+    nde-favorites-overview {
+      p.favorite-card-record-author {
+        margin-bottom: 0;
+      }
+
+      mat-divider {
+        margin-block: 0.5rem;
+      }
     }
-    mat-card-content.mat-mdc-card-content {
+
+    /* eg account > over view > panels */
+    nde-favorites-overview,
+    nde-saved-searches-overview,
+    nde-search-history-overview {
+      h2,
       h3 {
-        div {
-          color: var(--uq-heading-color);
-          --primary-500: var(--uq-heading-color);
-        }
+        color: var(--uq-heading-color);
       }
-      p {
-        color: var(--uq-body-copy);
-        font-weight: 400;
-      }
-    }
-    mat-card-footer a[data-qa="fines-view-all-btn"] {
-      position: absolute;
-      top: 0.75em;
-      right: 0;
-    }
-    @media (max-width: 185ch) and (min-width: 1200px) {
-      a.basic-button {
-        span.mdc-button__label {
-          display: none;
-        }
-      }
-      a.basic-button::before {
-        content: "View all";
-        color: var(--uq-main-purple);
-      }
-    }
-    a.basic-button:hover::before {
-      background-color: var(--uq-main-purple);
-      color: #fff;
-      line-height: normal;
-    }
-  }
 
-  mat-card.search-history-card mat-card-content.mat-mdc-card-content {
-    ul.search-history-list {
-      li.search-history-row:nth-child(2n) {
-        background-color: #fff; /* override the tiger stripe that are usability inappropriate in such a small list */
-      }
-      li.search-history-row:last-of-type {
-        border: none;
-      }
-      li.search-history-row {
-        margin-left: 0.25rem;
-        display: block;
-        border-bottom: var(--uq-border);
-        height: auto;
-        max-height: initial;
-
-        a.search-history-row-item.search-item {
-          text-decoration: underline;
-          padding-inline: 0;
-          max-height: initial;
-          overflow: initial;
-          line-height: initial;
-          height: initial;
-          display: inline;
+      a:has(> span) {
+        &:not(:has(span:nth-of-type(2))) {
+          --uql-button-style-type: thirtyone;
 
           &:hover {
             span {
-              background-color: var(--uq-main-purple);
+              background-color: #51247a;
               color: #fff;
             }
           }
         }
+      }
 
-        time.search-history-row-item.date-item {
-          padding-inline: 0;
-          height: initial;
-          line-height: normal;
-        }
-        time::before {
-          content: "Search date: ";
+      time {
+        color: var(--uq-body-copy);
+      }
+
+      mat-card.mat-mdc-card {
+        p {
           color: var(--uq-body-copy);
-          font-size: 1rem;
+        }
+
+        mat-card-content.mat-mdc-card-content {
+          a span {
+            color: var(--uq-main-purple);
+          }
+        }
+      }
+    }
+
+    nde-loans-overview,
+    nde-requests-overview,
+    nde-favorites-overview,
+    nde-saved-searches-overview,
+    nde-search-history-overview {
+      mat-card.mat-mdc-card {
+        padding-bottom: 1rem;
+
+        mat-card-header {
+          padding: 1rem 1rem 0;
+
+          h2 {
+            color: var(--uq-heading-color);
+            --sys-on-background: var(--uq-heading-color);
+          }
+        }
+
+        mat-card-content.mat-mdc-card-content {
+          h3 {
+            color: var(--uq-heading-color);
+            font-weight: 400;
+            font-size: 1rem;
+          }
+
+          span {
+            color: var(--uq-body-copy);
+            font-weight: 400;
+          }
+
+          div.no-items-to-display {
+            p {
+              color: var(--uq-body-copy);
+            }
+          }
+        }
+
+        mat-card-footer {
+          position: absolute;
+          top: 0.5rem;
+          right: 0;
+        }
+      }
+    }
+
+    nde-favorites-overview {
+      mat-card-content.mat-mdc-card-content {
+        h3.favorites-card-record-type {
+          font-size: var(--uql-fontsize-body-small) !important;
+        }
+      }
+    }
+
+    nde-fines-overview {
+      .fines-balance {
+        background-color: var(--uq-colour-warning-50);
+        padding: 1rem;
+        color: var(--uq-body-copy) !important;
+        padding-left: 2.5rem;
+        margin-top: 0.5rem;
+        &:before {
+          @include uqBkgIconProperties();
+          background-image: var(--uq-icon--warning);
+          left: 30px;
+        }
+      }
+      mat-card-header {
+        padding: 1rem 1rem 0;
+      }
+
+      mat-card-content.mat-mdc-card-content {
+        h3 {
+          div {
+            color: var(--uq-heading-color);
+            --primary-500: var(--uq-heading-color);
+          }
+        }
+
+        p {
+          color: var(--uq-body-copy);
+          font-weight: 400;
+        }
+      }
+
+      mat-card-footer a[data-qa="fines-view-all-btn"] {
+        position: absolute;
+        top: 0.75em;
+        right: 0;
+      }
+
+      @media (max-width: 185ch) and (min-width: 1200px) {
+        a.basic-button {
+          span.mdc-button__label {
+            display: none;
+          }
+        }
+        a.basic-button::before {
+          content: "View all";
+          color: var(--uq-main-purple);
+        }
+      }
+
+      a.basic-button:hover::before {
+        background-color: var(--uq-main-purple);
+        color: #fff;
+        line-height: normal;
+      }
+    }
+
+    mat-card.search-history-card mat-card-content.mat-mdc-card-content {
+      ul.search-history-list {
+        li.search-history-row:nth-child(2n) {
+          background-color: #fff; /* override the tiger stripe that are usability inappropriate in such a small list */
+        }
+
+        li.search-history-row:last-of-type {
+          border: none;
+        }
+
+        li.search-history-row {
+          margin-left: 0.25rem;
+          display: block;
+          border-bottom: var(--uq-border);
+          height: auto;
+          max-height: initial;
+
+          a.search-history-row-item.search-item {
+            text-decoration: underline;
+            padding-inline: 0;
+            max-height: initial;
+            overflow: initial;
+            line-height: initial;
+            height: initial;
+            display: inline;
+
+            &:hover {
+              span {
+                background-color: var(--uq-main-purple);
+                color: #fff;
+              }
+            }
+          }
+
+          time.search-history-row-item.date-item {
+            padding-inline: 0;
+            height: initial;
+            line-height: normal;
+          }
+
+          time::before {
+            content: "Search date: ";
+            color: var(--uq-body-copy);
+            font-size: 1rem;
+          }
         }
       }
     }

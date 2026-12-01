@@ -38,3 +38,9 @@ mat-dialog-container {
     --mat-option-label-text-color: var(--uq-body-copy); // colour of text on autocomplete dropdowns on brief search page
   }
 }
+
+.cdk-overlay-container {
+  mat-option.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+    color: var(--uq-body-copy);
+  }
+}
