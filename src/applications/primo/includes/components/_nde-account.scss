@@ -208,6 +208,9 @@ nde-account {
     .request-type-dropdown > span {
       font-size: 1rem;
     }
+    div.sortby-expand span {
+      color: var(--uq-body-copy);
+    }
   }
 
   nde-personal-info {
