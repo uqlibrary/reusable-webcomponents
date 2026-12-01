@@ -21,22 +21,22 @@ nde-account-section-item-container, nde-loans-overview {
   }
 }
 
-nde-account-overview {
-  div.overview-cards {
+nde-account-overview div.overview-cards div.account-card-wrapper {
+
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  .cards-row {
     gap: 1.5rem;
-    margin-top: 1.5rem;
-    .cards-row {
-      gap: 1.5rem;
-      .cards-column {
-        gap: 1.5rem
-      }
-    }
-    div.account-card-wrapper mat-card.mat-mdc-card mat-card-content.mat-mdc-card-content {
-      * {
-        font-size: 1rem !important;
-      }
+    .cards-column {
+      gap: 1.5rem
     }
   }
+  div.account-card-wrapper mat-card.mat-mdc-card mat-card-content.mat-mdc-card-content {
+    * {
+      font-size: 1rem !important;
+    }
+  }
+
 
   nde-favorites-overview {
     p.favorite-card-record-author {
@@ -69,9 +69,14 @@ nde-account-overview {
     time {
       color: var(--uq-body-copy);
     }
-    mat-card {
+    mat-card.mat-mdc-card {
       p {
         color: var(--uq-body-copy);
+      }
+      mat-card-content.mat-mdc-card-content {
+        a span {
+          color: var(--uq-main-purple);
+        }
       }
     }
   }
@@ -81,23 +86,22 @@ nde-account-overview {
   nde-favorites-overview,
   nde-saved-searches-overview,
   nde-search-history-overview {
-    mat-card {
+    mat-card.mat-mdc-card {
       padding-bottom: 1rem;
       mat-card-header {
         padding: 1rem 1rem 0;
         h2 {
           color: var(--uq-heading-color);
+          --sys-on-background: var(--uq-heading-color);
         }
       }
-      mat-card-content {
+      mat-card-content.mat-mdc-card-content {
         h3 {
           color: var(--uq-heading-color);
         }
         span {
           color: var(--uq-body-copy);
-        }
-        a span {
-          color: var(--uq-main-purple);
+          font-weight: 400;
         }
       }
       mat-card-footer {
@@ -111,7 +115,7 @@ nde-account-overview {
     mat-card-header {
       padding: 1rem 1rem 0;
     }
-    mat-card-content {
+    mat-card-content.mat-mdc-card-content {
       h3 {
         div {
           color: var(--uq-heading-color);
@@ -120,6 +124,7 @@ nde-account-overview {
       }
       p {
         color: var(--uq-body-copy);
+        font-weight: 400;
       }
     }
     mat-card-footer a[data-qa="fines-view-all-btn"] {
@@ -145,51 +150,47 @@ nde-account-overview {
     }
   }
 
+  mat-card.search-history-card mat-card-content.mat-mdc-card-content {
+    ul.search-history-list {
+      li.search-history-row:nth-child(2n) {
+        background-color: #fff; /* override the tiger stripe that are usability inappropriate in such a small list */
+      }
+      li.search-history-row:last-of-type {
+        border: none;
+      }
+      li.search-history-row {
+        margin-left: 0.25rem;
+        display: block;
+        border-bottom: var(--uq-border);
+        height: auto;
+        max-height: initial;
 
-  div.overview-cards div.account-card-wrapper {
-    mat-card.search-history-card mat-card-content.mat-mdc-card-content {
-      ul.search-history-list {
-        li.search-history-row:nth-child(2n) {
-          background-color: #fff; /* override the tiger stripe that are usability inappropriate in such a small list */
-        }
-        li.search-history-row:last-of-type {
-          border: none;
-        }
-        li.search-history-row {
-          //background-color: #fff; /* override the tiger stripe that are usability inappropriate in such a small list */
-          margin-left: 0.25rem;
-          display: block;
-          border-bottom: var(--uq-border);
-          height: auto;
+        a.search-history-row-item.search-item {
+          text-decoration: underline;
+          padding-inline: 0;
           max-height: initial;
+          overflow: initial;
+          line-height: initial;
+          height: initial;
+          display: inline;
 
-          a.search-history-row-item.search-item {
-            text-decoration: underline;
-            padding-inline: 0;
-            max-height: initial;
-            overflow: initial;
-            line-height: initial;
-            height: initial;
-            display: inline;
-
-            &:hover {
-              span {
-                background-color: var(--uq-main-purple);
-                color: #fff;
-              }
+          &:hover {
+            span {
+              background-color: var(--uq-main-purple);
+              color: #fff;
             }
           }
+        }
 
-          time.search-history-row-item.date-item {
-            padding-inline: 0;
-            height: initial;
-            line-height: normal;
-          }
-          time::before {
-            content: "Search date: ";
-            color: var(--uq-body-copy);
-            font-size: 1rem;
-          }
+        time.search-history-row-item.date-item {
+          padding-inline: 0;
+          height: initial;
+          line-height: normal;
+        }
+        time::before {
+          content: "Search date: ";
+          color: var(--uq-body-copy);
+          font-size: 1rem;
         }
       }
     }
