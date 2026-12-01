@@ -1,138 +1,128 @@
 nde-requests {
-  div.request-title {
-    --sys-on-background: var(--uq-body-copy)
+  --uq-icon--inline-link: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2351247A'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m10 17 5-5-5-5'/%3E%3C/svg%3E");
+
+  nde-notification {
+    .notification-container {
+      background-color: #e7f0fa;
+
+      .flex-row {
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
   }
-//  display: grid;
-//  grid-template-rows: 1fr auto;
-//  grid-template-columns: repeat(auto-fill, 29%);
-//  gap: 2rem;
-//  color: #333 !important;
-//
-//  nde-notification {
-//    grid-column: 1 / -1;
-//
-//    .notification-container {
-//      background-color: #e7f0fa;
-//
-//      .flex-row {
-//        align-items: center;
-//        justify-content: space-between;
-//        width: 100%;
-//      }
-//    }
-//  }
-//
+
   nde-request-card {
-//    --mdc-text-button-container-shape: 4px;
-//    border-radius: var(--uq-border-radius);
-//    min-height: 6rem;
-//
-//    mat-card:has(a) {
-//      height: 100%;
-//      min-height: 8rem;
-//    }
-//
-//    mat-card:has(button) {
-//      border: 1px solid var(--uq-border-color);
-//    }
-//
-//
-//    mat-card.mat-mdc-card.request-card {
-//      margin-block-start: 0;
-//      button.request-button {
-//        max-width: 100%;
-//      }
-//
-//      & * {
-//        display: inline;
-//      }
-//
-//      mat-card-content {
-//        min-height: 100px;
-//        border-width: 0;
-//
-//        div.left-section * {
-//          .request-card-title-subtitle {
-//            z-index: 2 !important; /* else is hidden on hover */
-//            position: relative;
-//          }
-//
-          .request-title {
-//            text-align: left;
-            color: var(--uq-body-copy);
-//            font-size: 18px;
-//            font-weight: 500;
-//            letter-spacing: 0.16px;
-//            line-height: 28.8px;
-          }
-//
-//          .request-description {
-//            display: inline-block;
-//            margin-block: 0.4rem;
-//          }
-//        }
-//
-//        .column-for-icon {
-//          display: none !important;
-//        }
-//
-//        mat-card-actions {
-//          &:has(button) {
-//            padding-left: 0;
-//          }
-//
-//          a {
-//            position: absolute;
-//            width: 100%;
-//            height: 100%;
-//            top: 0;
-//            right: 0;
-//            display: inline-block;
-//            padding-bottom: 2rem;
-//            border: 1px solid var(--uq-border-color);
-//
-//            &:focus *,
-//            &:hover * {
-//              border-radius: 0;
-//              background-color: var(--uq-colour-grey-50);
-//              color: var(--uq-colour-grey-900);
-//            }
-//
-//            .mat-ripple,
-//            .mat-mdc-button-ripple,
-//            .mat-mdc-button-touch-target,
-//            .mat-focus-indicator {
-//              border-radius: 0;
-//            }
-//
-//            mat-icon {
-//              display: block;
-//              margin-top: 5rem;
-//
-//              svg {
-//                height: 24px;
-//                width: 24px;
-//
-//                path {
-//                  fill: var(--uq-main-purple);
-//                }
-//              }
-//            }
-//
-//            span.mdc-button__label {
-//              display: none !important;
-//            }
-//          }
-//        }
-//      }
-//    }
+    --mdc-text-button-container-shape: 4px;
+    border-radius: var(--uq-border-radius);
+
+    .column-for-icon {
+      width: 0;
+
+      mat-icon {
+        display: none;
+      }
+    }
+
+    mat-card-content {
+      a {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        right: 0;
+        display: inline-block;
+        padding-bottom: 2rem;
+
+        span.mdc-button__label {
+          display: none !important;
+        }
+      }
+    }
   }
-//}
-//
-///* the request section doesnt have the left-right padding, because it doesnt have a border */
-//mat-expansion-panel:has(nde-requests) {
-//  mat-expansion-panel-header.mat-expansion-panel-header,
-//  div.mat-expansion-panel-body {
-//    padding-inline: 0;
-//  }
+
+  nde-request-card:not(:has(button)) {
+    width: 30%;
+    float: left;
+    padding-right: 1.5rem;
+
+    mat-card-content.column-for-requests-container {
+      display: block;
+      border: none;
+      border-bottom: var(--uq-border);
+      padding-bottom: 0;
+      margin-bottom: -3rem; // pull up the space taken up by the invisible actions section
+      .request-card-icon-title-subtitle {
+        flex-direction: row-reverse;
+      }
+    }
+
+    .request-card-title-subtitle {
+      background-image: var(--uq-icon--inline-link);
+      background-position: right;
+      background-repeat: no-repeat;
+      padding-right: 2rem;
+      margin-top: 1rem;
+      margin-left: 0.75rem;
+    }
+
+    .request-title {
+      text-decoration: underline;
+      color: var(--uq-main-purple);
+      display: inline;
+    }
+
+    a {
+      --mat-text-button-with-icon-horizontal-padding: 0;
+
+      mat-icon {
+        display: none;
+      }
+    }
+
+    &:has(a:hover) {
+      mat-card-content {
+        .request-title {
+          background-color: var(--uq-main-purple);
+          color: #fff;
+          cursor: pointer;
+
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  &:has(nde-request-card button) {
+    nde-request-card:has(button) {
+      mat-card-content.column-for-requests-container {
+        flex-direction: column;
+        align-items: start;
+
+        .request-title {
+          font-weight: 500;
+        }
+
+        .request-card-icon-title-subtitle {
+          flex-direction: row-reverse;
+        }
+      }
+
+      mat-card-actions.column-for-buttons {
+        display: block;
+        align-items: initial;
+      }
+
+      button.request-button {
+        // button look set in colours.scss for --uql-button-style-type twentyfour and thirtytwo
+        padding-inline: 0;
+        width: auto;
+
+        span.mdc-button__label {
+          padding-inline: 0;
+        }
+      }
+    }
+  }
 }

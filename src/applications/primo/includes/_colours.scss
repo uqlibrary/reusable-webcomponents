@@ -1079,9 +1079,18 @@ body.custom-nde-theme {
             }
             &.request-button {
               background-color: #fff;
-              border: var(--uq-button-border);
+              border: none;
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+                text-decoration: underline;
+              }
               &:hover {
-                background-color: var(--uq-main-purple);
+                background-color: #fff;
+                border: none;
+                span.mdc-button__label {
+                  background-color: var(--uq-main-purple);
+                  color: #fff;
+                }
               }
             }
             &[data-qa="favorites-view-all-btn"], // account, overview
@@ -1100,7 +1109,12 @@ body.custom-nde-theme {
                 }
               }
 
+                  }
+                }
+              }
             }
+
+
           }
         }
       }
@@ -1284,7 +1298,14 @@ body.custom-nde-theme {
               text-decoration: none;
             }
           }
-          &.request-button, // "Place a resource delivery request" button on full results Requests panel
+          &.request-button { // "Place a resource delivery request" button on full results Requests panel
+            background-color: #fff;
+            border: none;
+            span.mdc-button__label {
+              color: var(--uq-main-purple);
+              text-decoration: underline;
+            }
+          }
           &.reset, // popup "purchase request" Reset button
           &.getit-clear-filters-button,
           &[aria-label="Back to request"],
