@@ -11,4 +11,18 @@ nde-get-it {
       }
     }
   }
+  nde-location {
+    border-bottom: var(--uq-border);
+    padding-bottom: 1rem;
+    &:last-of-type {
+      border-bottom-width: 0;
+      padding-bottom: 0;
+    }
+
+    nde-location-items-container {
+      div.getit-no-items {
+        padding-inline: 1rem;
+      }
+    }
+  }
 }
