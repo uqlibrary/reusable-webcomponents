@@ -915,6 +915,7 @@ body.custom-nde-theme {
                 &[aria-label="Send"] {
                   span.mdc-button__label {
                     color: #fff;
+                    text-decoration: none;
                   }
                   width: 10rem;
                   margin-inline: auto;
@@ -925,6 +926,7 @@ body.custom-nde-theme {
                     border: 2px solid var(--uq-main-purple);
                     span.mdc-button__label {
                       color: var(--uq-main-purple);
+                      text-decoration: underline;
                     }
                   }
                 }
