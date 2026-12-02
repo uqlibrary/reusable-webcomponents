@@ -346,6 +346,9 @@ a {
         color: #fff;
         text-decoration: underline;
     }
+    &:focus {
+        background-color: unset;
+    }
     &.bold {
         font-weight: 500;
         margin-left: 1em;
