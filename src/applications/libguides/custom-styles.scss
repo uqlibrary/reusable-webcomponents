@@ -341,8 +341,15 @@ a {
     word-wrap: break-word;
     font-weight: 500;
 
+    &:visited {
+        color: $uqBrandColour;
+    }
+
+    // :visited:* has higher specificity than a:visited rules in other stylesheets
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    &:visited:hover,
+    &:visited:focus-visible {
         background-color: $uqBrandColour;
         color: #fff;
     }
