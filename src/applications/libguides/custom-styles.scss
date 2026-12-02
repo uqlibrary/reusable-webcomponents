@@ -340,19 +340,16 @@ a {
     overflow-wrap: break-word;
     word-wrap: break-word;
     font-weight: 500;
+
     &:hover,
-    &:focus {
+    &:focus-visible {
         background-color: $uqBrandColour;
         color: #fff;
-        text-decoration: underline;
     }
+
     &.bold {
         font-weight: 500;
         margin-left: 1em;
-    }
-    &:visited {
-        color: $uqBrandColour;
-        background-color: unset;
     }
 }
 
