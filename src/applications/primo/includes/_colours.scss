@@ -917,7 +917,20 @@ body.custom-nde-theme {
                       text-decoration: underline;
                     }
                   }
-
+                  &.basic-button.summary-search-button.simple-search-button.mdc-button { // 'return to [basic search]' button in nde-top-bar, as tight link
+                    background-color: #fff;
+                    color: var(--uq-main-purple);
+                    border-width: 0;
+                    span.mdc-button__label {
+                      text-decoration: underline;
+                    }
+                    &:hover {
+                      span.mdc-button__label {
+                        background-color: var(--uq-main-purple);
+                        color: #fff;
+                      }
+                    }
+                  }
                   &.cancel-dialog-btn {
                     border: var(--uq-button-border);
                     span.mdc-button__label {
