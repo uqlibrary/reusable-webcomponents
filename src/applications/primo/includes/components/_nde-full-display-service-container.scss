@@ -1,5 +1,8 @@
 nde-full-display-service-container {
   mat-expansion-panel-header {
+    &.mat-expansion-panel-header {
+      padding-left: 1.5rem;
+    }
     mat-panel-description mat-icon {
       padding: 0.4rem;
     }

@@ -1,3 +1,7 @@
+.mat-expansion-panel-content-wrapper:has(nde-requests):not(:has(nde-login)) {
+  margin-top: -1.5rem; // pull the first block up to remove big gap at top
+}
+
 nde-requests {
   --uq-icon--inline-link: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2351247A'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m10 17 5-5-5-5'/%3E%3C/svg%3E");
 
@@ -43,45 +47,62 @@ nde-requests {
   }
 
   nde-request-card:not(:has(button)) {
-    width: 45%;
-    float: left;
-    padding-right: 1.5rem;
+    @media (min-width: 850px) {
+      width: 45%;
+      float: left;
+      padding-right: 1.5rem;
+    }
+    margin-top: -1rem; // offset the padding on the final button-wrapper, above
 
-    mat-card-content.column-for-requests-container {
-      display: block;
-      border: none;
-      border-bottom: var(--uq-border);
-      padding-bottom: 0;
-      margin-bottom: -3rem; // pull up the space taken up by the invisible actions section
-      .request-card-icon-title-subtitle {
-        flex-direction: row-reverse;
+    mat-card {
+      mat-card-content.column-for-requests-container {
+        display: block;
+        border: none;
+        border-bottom: var(--uq-border);
+        padding-bottom: 0;
+        margin-bottom: -3rem; // pull up the space taken up by the invisible actions section
+        .request-card-icon-title-subtitle {
+          flex-direction: row-reverse;
+
+          .request-card-title-subtitle {
+            background-image: var(--uq-icon--inline-link);
+            background-position: right;
+            background-repeat: no-repeat;
+            padding-right: 2rem;
+            margin-top: 1rem;
+            margin-left: 0.75rem;
+            display: inline;
+
+            .request-title {
+              text-decoration: underline;
+              color: var(--uq-main-purple);
+              display: inline;
+            }
+          }
+        }
       }
-    }
-
-    .request-card-title-subtitle {
-      background-image: var(--uq-icon--inline-link);
-      background-position: right;
-      background-repeat: no-repeat;
-      padding-right: 2rem;
-      margin-top: 1rem;
-      margin-left: 0.75rem;
-    }
-
-    .request-title {
-      text-decoration: underline;
-      color: var(--uq-main-purple);
-      display: inline;
+      &:hover {
+        mat-card-content.column-for-requests-container {
+          .request-card-icon-title-subtitle {
+            .request-card-title-subtitle {
+              .request-title {
+                background-color: var(--uq-main-purple);
+                color: #fff;
+              }
+            }
+          }
+        }
+      }
     }
 
     a {
       --mat-text-button-with-icon-horizontal-padding: 0;
-
       mat-icon {
         display: none;
       }
     }
 
-    &:has(a:hover) {
+    mat-card:hover {
       mat-card-content {
         .request-title {
           background-color: var(--uq-main-purple);
@@ -96,31 +117,46 @@ nde-requests {
 
   &:has(nde-request-card button) {
     nde-request-card:has(button) {
-      mat-card-content.column-for-requests-container {
-        flex-direction: column;
-        align-items: start;
+      mat-card.mat-mdc-card.request-card {
+        margin-top: 0;
+        mat-card-content.column-for-requests-container {
+          flex-direction: column;
+          align-items: start;
+          border-top-width: 0;
+          border-right-width: 0;
+          border-left-width: 0;
+          padding-top: 0;
+          padding-bottom: 1rem;
+          padding-left: 0;
 
-        .request-title {
-          font-weight: 500;
+          .left-section {
+            margin-left: 0.5rem;
+            margin-top: 0.5rem;
+          }
+
+          .request-title {
+            margin-top: 1rem;
+            font-weight: 500;
+          }
+
+          .request-card-icon-title-subtitle {
+            flex-direction: row-reverse;
+          }
         }
 
-        .request-card-icon-title-subtitle {
-          flex-direction: row-reverse;
+        mat-card-actions.column-for-buttons {
+          display: block;
+          align-items: initial;
         }
-      }
 
-      mat-card-actions.column-for-buttons {
-        display: block;
-        align-items: initial;
-      }
-
-      button.request-button {
-        // button look set in colours.scss for --uql-button-style-type twentyfour and thirtytwo
-        padding-inline: 0;
-        width: auto;
-
-        span.mdc-button__label {
+        button.request-button {
           padding-inline: 0;
+          width: auto;
+          @include uqSecondaryButton();
+          span.mdc-button__label {
+            color: var(--uq-main-purple);
+            --uq-colour-black: var(--uq-main-purple);
+          }
         }
       }
     }
