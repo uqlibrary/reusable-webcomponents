@@ -996,6 +996,14 @@ body.custom-nde-theme {
             &.summary-search-button.simple-search-button, // "basic search" button in search bar
             &.summary-search-button.generated-query-button { // "edit ai generated search" button in search bar
               text-decoration: underline;
+              &:hover { // tight link
+                background-color: #fff;
+                border-color: #fff;
+                span.mdc-button__label {
+                  background-color: var(--uq-main-purple);
+                  color: #fff;
+                }
+              }
             }
             &.request-button {
               background-color: #fff;
@@ -1082,41 +1090,44 @@ body.custom-nde-theme {
   a, button.basic-button, button.mdc-button {
     &:has(> span:nth-of-type(4)){
       &:not(:has(> span:nth-of-type(5))):not(:has(div)) {
-        --uql-button-style-type: twentyeight;
-        text-decoration: underline;
-        --sys-inverse-on-surface: #fff;
-        &.facet-name {
-          // don't underline the sidebar checkbox labels
-          text-decoration: none;
-        }
-        // the big versions icon is BRIGHT GREEN OTB :(
-        mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
-          fill: var(--uq-main-purple);
-        }
-        span.mdc-button__label {
-          color: var(--uq-main-purple);
-          > span {
-            color: var(--uq-main-purple);
+        &:not(.selected-page):not(.generated-query-button) { // main menu link, edit AI generated query button
+          --uql-button-style-type: twentyeight;
+          text-decoration: underline;
+          --sys-inverse-on-surface: #fff;
+          &.facet-name {
+            // don't underline the sidebar checkbox labels
+            text-decoration: none;
           }
-        }
+          // the big versions icon is BRIGHT GREEN OTB :(
+          mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
+            fill: var(--uq-main-purple);
+          }
+          span.mdc-button__label {
+            color: var(--uq-main-purple);
 
-        // overrides
-        &[routerlinkactive="active-link"] {
-          text-decoration: none;
-        }
-        &.cancel-dialog-btn {
-          text-decoration: none;
-        }
-        &.request-button {
-          text-decoration: none;
-          background-color: #fff;
-          border: var(--uq-button-border);
-          --mdc-filled-button-label-text-color: var(--uq-main-purple);
-          --mdc-filled-button-container-color: #fff;
-        }
-        &.advanced-search-btn-home-page {
-          .mdc-button__label span {
-            color: #fff;
+            > span {
+              color: var(--uq-main-purple);
+            }
+          }
+
+          // overrides
+          &[routerlinkactive="active-link"] {
+            text-decoration: none;
+          }
+          &.cancel-dialog-btn {
+            text-decoration: none;
+          }
+          &.request-button {
+            text-decoration: none;
+            background-color: #fff;
+            border: var(--uq-button-border);
+            --mdc-filled-button-label-text-color: var(--uq-main-purple);
+            --mdc-filled-button-container-color: #fff;
+          }
+          &.advanced-search-btn-home-page {
+            .mdc-button__label span {
+              color: #fff;
+            }
           }
         }
       }
@@ -1170,6 +1181,21 @@ body.custom-nde-theme {
           }
 
           // overrides
+          &.generated-query-button {
+            span.mdc-button__label {
+              color: var(--uq-main-purple);
+              text-decoration: underline;
+            }
+            &:hover { // tight link
+              background-color: #fff;
+              border-color: #fff;
+              span.mdc-button__label {
+                background-color: var(--uq-main-purple);
+                color: #fff;
+              }
+            }
+
+          }
           &.advanced-search-btn-home-page,
           &.cancel-dialog-btn {
             span.mdc-button__label {
