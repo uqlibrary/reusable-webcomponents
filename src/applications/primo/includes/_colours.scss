@@ -985,72 +985,70 @@ body.custom-nde-theme {
                       }
                     }
                   }
+                  &.see-more-btn {
+                    &:hover {
+                      font-weight: 400;
+                    }
+                  }
+                  &.barcode-search-button {
+                    border: 2px solid var(--uq-main-purple);
+                    span.mdc-button__label {
+                      color: #fff;
+                    }
+                    &:hover {
+                      background-color: #fff;
+                      span.mdc-button__label {
+                        color: var(--uq-main-purple);
+                      }
+                    }
+                  }
+                  &[data-qa="submit-natural-language-search-form"] {
+                    border: var(--uq-button-border);
+                    span.mdc-button__label {
+                      color: #fff;
+                    }
+                    &:hover {
+                      background-color: #fff;
+                      span.mdc-button__label {
+                        color: var(--uq-main-purple);
+                      }
+                    }
+                  }
+                  &.summary-search-button.edit-button { // "edit existing advanced search" button in search bar
+                    background-color: #fff !important;
+                    &:hover {
+                      background-color: var(--uq-main-purple) !important;
+                    }
+                  }
+                  &.summary-search-button.simple-search-button, // "basic search" button in search bar
+                  &.summary-search-button.generated-query-button { // "edit ai generated search" button in search bar
+                    text-decoration: underline;
+                  }
+                  &.request-button {
+                    background-color: #fff;
+                    border: var(--uq-button-border);
+                    &:hover {
+                      background-color: var(--uq-main-purple);
+                    }
+                  }
+                  &[data-qa="favorites-view-all-btn"], // account, overview
+                  &[data-qa="saved-searches-view-all-btn"],
+                  &[data-qa="search-history-view-all-btn"],
+                  &[data-qa="fines-view-all-btn"],
+                  &[data-qa="requests-view-all-btn"],
+                  &.advanced-search-button { // search header, affects these buttons: advanced search, ai search, expand otions
+                    --uql-button-style-type: twentyfourextended-advancedsearch;
+                    text-decoration: underline;
+                    &:hover {
+                      background-color: transparent !important;
+                      span.mdc-button__label {
+                        background-color: var(--uq-main-purple) !important;
+                        color: #fff !important;
+                      }
+                    }
+                  }
                 }
               }
-            }
-
-            &.see-more-btn {
-              &:hover {
-                font-weight: 400;
-              }
-            }
-            &.barcode-search-button {
-              border: 2px solid var(--uq-main-purple);
-              span.mdc-button__label {
-                color: #fff;
-              }
-              &:hover {
-                background-color: #fff;
-                span.mdc-button__label {
-                  color: var(--uq-main-purple);
-                }
-              }
-            }
-            &[data-qa="submit-natural-language-search-form"] {
-              border: var(--uq-button-border);
-              span.mdc-button__label {
-                color: #fff;
-              }
-              &:hover {
-                background-color: #fff;
-                span.mdc-button__label {
-                  color: var(--uq-main-purple);
-                }
-              }
-            }
-            &.summary-search-button.edit-button { // "edit existing advanced search" button in search bar
-              background-color: #fff !important;
-              &:hover {
-                background-color: var(--uq-main-purple) !important;
-              }
-            }
-            &.summary-search-button.simple-search-button, // "basic search" button in search bar
-            &.summary-search-button.generated-query-button { // "edit ai generated search" button in search bar
-              text-decoration: underline;
-            }
-            &.request-button {
-              background-color: #fff;
-              border: var(--uq-button-border);
-              &:hover {
-                background-color: var(--uq-main-purple);
-              }
-            }
-            &[data-qa="favorites-view-all-btn"], // account, overview
-            &[data-qa="saved-searches-view-all-btn"],
-            &[data-qa="search-history-view-all-btn"],
-            &[data-qa="fines-view-all-btn"],
-            &[data-qa="requests-view-all-btn"],
-            &.advanced-search-button { // search header, affects these buttons: advanced search, ai search, expand otions
-              --uql-button-style-type: twentyfourextended-advancedsearch;
-              text-decoration: underline;
-              &:hover {
-                background-color: transparent !important;
-                span.mdc-button__label {
-                  background-color: var(--uq-main-purple) !important;
-                  color: #fff !important;
-                }
-              }
-
             }
           }
         }
