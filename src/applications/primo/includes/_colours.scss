@@ -936,18 +936,20 @@ body.custom-nde-theme {
 
                   // overrides
                   &[aria-label="Send"] {
+                    text-decoration: none;
+                    max-width: 10rem;
+                    width: 10rem;
+                    margin-inline: auto;
                     span.mdc-button__label {
                       color: #fff;
                     }
-                    width: 10rem;
-                    margin-inline: auto;
                     &:hover {
-                      width: 10rem;
                       margin-inline: auto;
                       background-color: #fff;
                       border: 2px solid var(--uq-main-purple);
                       span.mdc-button__label {
                         color: var(--uq-main-purple);
+                        text-decoration: underline;
                       }
                     }
                   }
@@ -1247,10 +1249,19 @@ body.custom-nde-theme {
           }
           &[aria-label="Send"] {
             max-width: 10rem;
+            width: 10rem;
             margin-inline: auto;
+            text-decoration: none;
             span.mdc-button__label {
               color: #fff;
               text-decoration: none;
+            }
+            &:hover {
+              background-color: transparent;
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+                text-decoration: none;
+              }
             }
           }
           &.request-button, // "Place a resource delivery request" button on full results Requests panel
