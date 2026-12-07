@@ -153,8 +153,14 @@ nde-requests {
           width: auto;
           @include uqSecondaryButton();
           span.mdc-button__label {
+            text-decoration: none;
             color: var(--uq-main-purple);
             --uq-colour-black: var(--uq-main-purple);
+          }
+          &:hover {
+            span.mdc-button__label {
+              text-decoration: underline;
+            }
           }
         }
       }
