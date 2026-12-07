@@ -4,8 +4,10 @@ nde-account {
   --mdc-text-button-label-text-tracking: 0.16px;
 
   div.account-menu-container ul {
-    width: var(--layout-sidebar-width-drupal-sidebar) !important;
-    gap: 0;
+    @media (min-width: 960px) {
+      width: var(--layout-sidebar-width-drupal-sidebar) !important;
+      gap: 0;
+    }
 
     span:not(.mat-badge-content.mat-badge-active) {
       font-size: var(--mdc-text-button-label-text-weight);
