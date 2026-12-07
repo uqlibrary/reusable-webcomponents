@@ -1202,6 +1202,12 @@ body.custom-nde-theme {
           }
 
           // overrides
+          &[data-qa="submit-natural-language-search-form"] {
+            text-decoration: none;
+            span.mdc-button__label {
+              color: #fff;
+            }
+          }
           &[data-qa="reset button"] {
             span.mdc-button__label {
               color: var(--uq-main-purple);
