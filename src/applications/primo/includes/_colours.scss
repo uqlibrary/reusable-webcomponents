@@ -1112,8 +1112,7 @@ body.custom-nde-theme {
                   &[data-qa="saved-searches-view-all-btn"],
                   &[data-qa="search-history-view-all-btn"],
                   &[data-qa="fines-view-all-btn"],
-                  &[data-qa="requests-view-all-btn"],
-                  &.advanced-search-button { // search header, affects these buttons: advanced search, ai search, expand otions
+                  &[data-qa="requests-view-all-btn"] {
                     --uql-button-style-type: twentyfourextended-advancedsearch;
                     text-decoration: underline;
                     &:hover {
