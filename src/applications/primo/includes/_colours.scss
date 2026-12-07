@@ -934,8 +934,8 @@ body.custom-nde-theme {
                     }
                   }
 
-                // overrides
-                &[aria-label="Send"] {
+                  // overrides
+                  &[aria-label="Send"] {
                     span.mdc-button__label {
                       color: #fff;
                     }
@@ -948,6 +948,19 @@ body.custom-nde-theme {
                       border: 2px solid var(--uq-main-purple);
                       span.mdc-button__label {
                         color: var(--uq-main-purple);
+                      }
+                    }
+                  }
+                  &.export-all-favorites-button {
+                    span.mdc-button__label {
+                      color: var(--uq-main-purple);
+                      text-decoration: underline;
+                    }
+                    &:hover {
+                      background-color: var(--lightBG);
+                      span.mdc-button__label {
+                        background-color: var(--uq-main-purple);
+                        color: #fff;
                       }
                     }
                   }
@@ -1207,6 +1220,18 @@ body.custom-nde-theme {
             text-decoration: none;
             span.mdc-button__label {
               color: #fff;
+            }
+          }
+          &.export-all-favorites-button {
+            span.mdc-button__label {
+              color: var(--uq-main-purple);
+            }
+            &:hover {
+              background-color: #fff;
+              span.mdc-button__label span span {
+                color: var(--uq-main-purple);
+                text-decoration: underline;
+              }
             }
           }
           &[data-qa="reset button"] {
