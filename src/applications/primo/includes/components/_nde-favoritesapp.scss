@@ -6,3 +6,36 @@ nde-favoritesapp {
     margin-right: 1rem;
   }
 }
+
+nde-favorites-labels-dialog {
+  div.favorites-label-dialog-container {
+    // 'Cancel' button in popup
+    button[type="button"][mat-button]:not(.all-filters).mdc-button.mat-mdc-button.mat-primary.mat-mdc-button-base {
+      &:hover {
+        background-color: transparent;
+        --uq-main-purple: transparent !important;
+        span.mdc-button__label {
+          --uq-main-purple: var(--uq-colour-purple-500);
+          background-color: var(--uq-main-purple) !important;
+          color: #fff !important;
+        }
+      }
+    }
+    // 'Apply' button in popup
+    button.btn.btn-text.btn-rounded.all-filters.outside-button.margin-right-medium.white-space-nowrap.mdc-button.mdc-button--unelevated.mat-mdc-unelevated-button.mat-primary.mat-mdc-button-base {
+      @include uqPrimaryButton();
+      opacity: 100%;
+      text-decoration: none;
+      span.mdc-button__label {
+        color: #fff;
+      }
+      &:hover {
+        text-decoration: underline;
+        background-color: transparent;
+        span.mdc-button__label {
+          color: var(--uq-main-purple);
+        }
+      }
+    }
+  }
+}
