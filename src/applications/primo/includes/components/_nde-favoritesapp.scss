@@ -1,4 +1,23 @@
 nde-favoritesapp {
+  position: relative;
+  nde-notification {
+    position: absolute;
+    top: 0;
+    left: 0;
+    &:before {
+      @include uqBkgIconProperties();
+      background-image: var(--uq-icon--success);
+      top: 14px;
+      left: 90px;
+    }
+    mat-icon {
+      display: none;
+    }
+    div.success-alert-background:before {
+      background-image: none;
+    }
+  }
+
   .saved-records-toolbar .form-search-field .saved-records-search-field {
     border-radius: var(--uq-border-radius);
     background-color: #fff;
