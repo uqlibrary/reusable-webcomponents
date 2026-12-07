@@ -1095,22 +1095,6 @@ body.custom-nde-theme {
                       }
                     }
                   }
-                  &.request-button {
-                    background-color: #fff;
-                    border: none;
-                    span.mdc-button__label {
-                      color: var(--uq-main-purple);
-                      text-decoration: underline;
-                    }
-                    &:hover {
-                      background-color: #fff;
-                      border: none;
-                      span.mdc-button__label {
-                        background-color: var(--uq-main-purple);
-                        color: #fff;
-                      }
-                    }
-                  }
                   &[data-qa="favorites-view-all-btn"], // account, overview
                   &[data-qa="saved-searches-view-all-btn"],
                   &[data-qa="search-history-view-all-btn"],
@@ -1211,27 +1195,19 @@ body.custom-nde-theme {
             }
           }
 
-          // overrides
-          &[routerlinkactive="active-link"] {
-            text-decoration: none;
-            span.mdc-button__label span {
-              color: var(--uq-colour-black);
-            }
+        // overrides
+        &[routerlinkactive="active-link"] {
+          text-decoration: none;
+          span.mdc-button__label span {
+            color: var(--uq-colour-black);
           }
-          &.cancel-dialog-btn {
-            text-decoration: none;
-          }
-          &.request-button {
-            text-decoration: none;
-            background-color: #fff;
-            border: var(--uq-button-border);
-            --mdc-filled-button-label-text-color: var(--uq-main-purple);
-            --mdc-filled-button-container-color: #fff;
-          }
-          &.advanced-search-btn-home-page {
-            .mdc-button__label span {
-              color: #fff;
-            }
+        }
+        &.cancel-dialog-btn {
+          text-decoration: none;
+        }
+        &.advanced-search-btn-home-page {
+          .mdc-button__label span {
+            color: #fff;
           }
         }
       }
@@ -1329,14 +1305,6 @@ body.custom-nde-theme {
             span.mdc-button__label {
               color: #fff;
               text-decoration: none;
-            }
-          }
-          &.request-button { // "Place a resource delivery request" button on full results Requests panel
-            background-color: #fff;
-            border: none;
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-              text-decoration: underline;
             }
           }
           &.reset, // popup "purchase request" Reset button
