@@ -64,15 +64,15 @@ nde-account-overview {
       top: 0.75em;
       right: 0;
     }
-    @media (max-width: 185ch) and (min-width: 1200px) {
-      a.basic-button {
-        span.mdc-button__label {
-          display: none;
-        }
+    // drop the "Fines and charges" heading below the "view all" link (that has been moved up from the footer) when there isn't room for both
+    @media (max-width: 93.75rem) and (min-width: 75rem) {
+      mat-card-header {
+        margin-top: 1.2rem
       }
-      a.basic-button::before {
-        content: "View all";
-        color: var(--uq-main-purple);
+    }
+    @media (max-width: 22rem) {
+      mat-card-header {
+        margin-top: 1.2rem;
       }
     }
     a.basic-button:hover::before {
