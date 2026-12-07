@@ -974,20 +974,33 @@ body.custom-nde-theme {
                     }
                   }
                   &[aria-label="Send"] {
-                    span.mdc-button__label {
-                      color: #fff;
-                      text-decoration: none;
-                    }
+                    text-decoration: none;
+                    max-width: 10rem;
                     width: 10rem;
                     margin-inline: auto;
+                    span.mdc-button__label {
+                      color: #fff;
+                    }
                     &:hover {
-                      width: 10rem;
                       margin-inline: auto;
                       background-color: #fff;
                       border: 2px solid var(--uq-main-purple);
                       span.mdc-button__label {
                         color: var(--uq-main-purple);
                         text-decoration: underline;
+                      }
+                    }
+                  }
+                  &.export-all-favorites-button {
+                    span.mdc-button__label {
+                      color: var(--uq-main-purple);
+                      text-decoration: underline;
+                    }
+                    &:hover {
+                      background-color: var(--lightBG);
+                      span.mdc-button__label {
+                        background-color: var(--uq-main-purple);
+                        color: #fff;
                       }
                     }
                   }
@@ -1290,6 +1303,25 @@ body.custom-nde-theme {
               color: var(--uq-main-purple);
             }
           }
+          &.barcode-search-button,
+          &[data-qa="submit-natural-language-search-form"] {
+            text-decoration: none;
+            span.mdc-button__label {
+              color: #fff;
+            }
+          }
+          &.export-all-favorites-button {
+            span.mdc-button__label {
+              color: var(--uq-main-purple);
+            }
+            &:hover {
+              background-color: #fff;
+              span.mdc-button__label span span {
+                color: var(--uq-main-purple);
+                text-decoration: underline;
+              }
+            }
+          }
           &[data-qa="reset button"] {
             span.mdc-button__label {
               color: var(--uq-main-purple);
@@ -1302,10 +1334,19 @@ body.custom-nde-theme {
           }
           &[aria-label="Send"] {
             max-width: 10rem;
+            width: 10rem;
             margin-inline: auto;
+            text-decoration: none;
             span.mdc-button__label {
               color: #fff;
               text-decoration: none;
+            }
+            &:hover {
+              background-color: transparent;
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+                text-decoration: none;
+              }
             }
           }
           &.reset, // popup "purchase request" Reset button
