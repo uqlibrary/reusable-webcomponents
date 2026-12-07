@@ -58,7 +58,6 @@ nde-requests {
       mat-card-content.column-for-requests-container {
         display: block;
         border: none;
-        border-bottom: var(--uq-border);
         padding-bottom: 0;
         margin-bottom: -3rem; // pull up the space taken up by the invisible actions section
         .request-card-icon-title-subtitle {
@@ -97,7 +96,7 @@ nde-requests {
 
     a {
       --mat-text-button-with-icon-horizontal-padding: 0;
-      mat-icon {
+      &.mat-mdc-button mat-icon {
         display: none;
       }
     }
