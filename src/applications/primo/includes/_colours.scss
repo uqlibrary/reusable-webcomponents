@@ -1280,128 +1280,130 @@ body.custom-nde-theme {
     &:has(> span:nth-of-type(4)):has(span.mdc-button__label) {
       &:not(:has(> span:nth-of-type(5))):not(:has(div)):not(:has(mat-icon)):not(:has(span.mdc-button__label span)) {
         &:not([data-qa="filters_applyFilters"]) {
-          --uql-button-style-type: thirtytwo;
+          &:not(.quick-filter-btn) {
+            --uql-button-style-type: thirtytwo;
 
-          span.mdc-button__label {
-            color: var(--uq-colour-black);
-          }
-
-          // overrides
-          &.generated-query-button {
             span.mdc-button__label {
-              color: var(--uq-main-purple);
-              text-decoration: underline;
+              color: var(--uq-colour-black);
             }
-            &:hover { // tight link
-              background-color: #fff;
-              border-color: #fff;
+
+            // overrides
+            &.generated-query-button {
               span.mdc-button__label {
-                background-color: var(--uq-main-purple);
-                color: #fff;
-              }
-            }
-
-          }
-          &.barcode-search-button:not(.mat-mdc-button-disabled) {
-            border: 2px solid var(--uq-main-purple);
-            background-color: #fff;
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-            }
-          }
-          &.summary-search-button.edit-button.basic-button { // advanced search, edit button, before hover
-            background-color: #fff !important;
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-            }
-          }
-          &.barcode-search-button,
-          &[data-qa="submit-natural-language-search-form"] {
-            text-decoration: none;
-            span.mdc-button__label {
-              color: #fff;
-            }
-          }
-          &.export-all-favorites-button {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-            }
-            &:hover {
-              background-color: #fff;
-              span.mdc-button__label span span {
                 color: var(--uq-main-purple);
                 text-decoration: underline;
               }
+              &:hover { // tight link
+                background-color: #fff;
+                border-color: #fff;
+                span.mdc-button__label {
+                  background-color: var(--uq-main-purple);
+                  color: #fff;
+                }
+              }
+
             }
-          }
-          &.outside-button { // quick filter "clear all" button
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-              text-decoration: underline;
-            }
-            &:hover { // tight link
+            &.barcode-search-button:not(.mat-mdc-button-disabled) {
+              border: 2px solid var(--uq-main-purple);
               background-color: #fff;
-              border-color: #fff;
               span.mdc-button__label {
-                background-color: var(--uq-main-purple);
+                color: var(--uq-main-purple);
+              }
+            }
+            &.summary-search-button.edit-button.basic-button { // advanced search, edit button, before hover
+              background-color: #fff !important;
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+              }
+            }
+            &.barcode-search-button,
+            &[data-qa="submit-natural-language-search-form"] {
+              text-decoration: none;
+              span.mdc-button__label {
                 color: #fff;
               }
             }
-
-          }
-          &[data-qa="reset button"] {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-            }
-          }
-          &.cancel-dialog-btn {
-            span.mdc-button__label {
-              color: #fff;
-            }
-          }
-          &[aria-label="Send"] {
-            max-width: 10rem;
-            width: 10rem;
-            margin-inline: auto;
-            text-decoration: none;
-            span.mdc-button__label {
-              color: #fff;
-              text-decoration: none;
-            }
-            &:hover {
-              background-color: transparent;
+            &.export-all-favorites-button {
               span.mdc-button__label {
                 color: var(--uq-main-purple);
-                text-decoration: none;
+              }
+              &:hover {
+                background-color: #fff;
+                span.mdc-button__label span span {
+                  color: var(--uq-main-purple);
+                  text-decoration: underline;
+                }
               }
             }
-          }
-          &.reset, // popup "purchase request" Reset button
-          &.getit-clear-filters-button,
-          &[aria-label="Back to request"],
-          &.summary-search-button.simple-search-button,
-          &.load-more-btn,
-          &.advanced-search-button:not(.advanced-search-btn-home-page),
-          &[data-qa="loans-view-all-btn"],
-          &[data-qa="fines-view-all-btn"],
-          &[data-qa="requests-view-all-btn"],
-          &[data-qa="favorites-view-all-btn"],
-          &.search-history-card-footer-link {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
-              text-decoration: underline;
-              font-weight: 400;
-            }
-          }
-          &.advanced-search-btn-home-page {
-            span.mdc-button__label {
-              color: #fff;
-            }
-            &:hover {
-              background-color: transparent;
+            &.outside-button { // quick filter "clear all" button
               span.mdc-button__label {
-                background-color: #fff;
                 color: var(--uq-main-purple);
+                text-decoration: underline;
+              }
+              &:hover { // tight link
+                background-color: #fff;
+                border-color: #fff;
+                span.mdc-button__label {
+                  background-color: var(--uq-main-purple);
+                  color: #fff;
+                }
+              }
+
+            }
+            &[data-qa="reset button"] {
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+              }
+            }
+            &.cancel-dialog-btn {
+              span.mdc-button__label {
+                color: #fff;
+              }
+            }
+            &[aria-label="Send"] {
+              max-width: 10rem;
+              width: 10rem;
+              margin-inline: auto;
+              text-decoration: none;
+              span.mdc-button__label {
+                color: #fff;
+                text-decoration: none;
+              }
+              &:hover {
+                background-color: transparent;
+                span.mdc-button__label {
+                  color: var(--uq-main-purple);
+                  text-decoration: none;
+                }
+              }
+            }
+            &.reset, // popup "purchase request" Reset button
+            &.getit-clear-filters-button,
+            &[aria-label="Back to request"],
+            &.summary-search-button.simple-search-button,
+            &.load-more-btn,
+            &.advanced-search-button:not(.advanced-search-btn-home-page),
+            &[data-qa="loans-view-all-btn"],
+            &[data-qa="fines-view-all-btn"],
+            &[data-qa="requests-view-all-btn"],
+            &[data-qa="favorites-view-all-btn"],
+            &.search-history-card-footer-link {
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+                text-decoration: underline;
+                font-weight: 400;
+              }
+            }
+            &.advanced-search-btn-home-page {
+              span.mdc-button__label {
+                color: #fff;
+              }
+              &:hover {
+                background-color: transparent;
+                span.mdc-button__label {
+                  background-color: #fff;
+                  color: var(--uq-main-purple);
+                }
               }
             }
           }
