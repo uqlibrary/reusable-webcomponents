@@ -111,7 +111,7 @@ body.custom-nde-theme {
 
   @import 'includes/components/nde-person-entity.scss';
 
-  @import 'includes/components/nde-quick-filters';
+  @import 'includes/components/nde-search-bar-filters';
 
   @import 'includes/components/nde-record-availability';
 
@@ -404,14 +404,6 @@ body.custom-nde-theme {
     }
   }
   /* END hide big icon on "no results" page */
-
-  /* filter button is cropped on left when tabbing to it */
-  nde-search-bar-filters {
-    button:nth-of-type(1) {
-      margin-left: 2px;
-    }
-  }
-  /* END filter button is cropped on left when tabbing to it */
 
   /* correct font size on options show-hide button */
   nde-search-results-container {
