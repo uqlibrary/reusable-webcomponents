@@ -1,20 +1,21 @@
 nde-favoritesapp {
   position: relative;
-  nde-notification {
-    position: absolute;
+  nde-notification[data-qa="export-all-favorites-action-success-notifications-alert"] {
+    position: sticky !important;
     top: 0;
     left: 0;
-    &:before {
-      @include uqBkgIconProperties();
-      background-image: var(--uq-icon--success);
-      top: 14px;
-      left: 90px;
+    min-width: 100%;
+    margin-bottom: 1rem;
+    & > div {
+      position: relative;
+      width: 100%;
+      &:before {
+        @include uqBkgIconProperties();
+        background-image: var(--uq-icon--success);
+      }
     }
     mat-icon {
       display: none;
-    }
-    div.success-alert-background:before {
-      background-image: none;
     }
   }
 
