@@ -974,6 +974,15 @@ body.custom-nde-theme {
                       text-decoration: underline;
                     }
                   }
+                  &.advanced-search-button {
+                    &:hover {
+                      background-color: transparent;
+                      .mdc-button__label {
+                        background-color: var(--uq-main-purple);
+                        color: #fff;
+                      }
+                    }
+                  }
                   &.advanced-search-btn-home-page {
                     span.mdc-button__label {
                       color: #fff;
