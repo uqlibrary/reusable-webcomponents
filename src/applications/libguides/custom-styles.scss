@@ -353,7 +353,9 @@ a {
         background-color: $uqBrandColour;
         color: #fff;
     }
-
+    &:focus {
+        outline: none;
+    }
     &.bold {
         font-weight: 500;
         margin-left: 1em;
