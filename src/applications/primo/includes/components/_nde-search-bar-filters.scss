@@ -1,0 +1,148 @@
+// I think this is in the wrong place?
+nde-selected-filters {
+  mat-chip-option,
+  mat-chip-option .mat-mdc-chip-focus-overlay,
+  mat-chip-option.mat-mdc-chip span.mat-ripple.mat-mdc-chip-ripple {
+    border-radius: var(--uq-border-radius);
+  }
+
+  div.dropdown-box {
+    border-radius: var(--uq-border-radius);
+  }
+}
+
+nde-search-bar-filters {
+  button.all-filters { // "SHow/hide filters" button
+    margin-left: 2px; // button is cropped when tabbing to it
+    margin-right: 21px;
+
+    span.mdc-button__label, mat-icon {
+      line-height: normal;
+    }
+
+    span.mdc-button__label {
+      text-decoration: underline;
+    }
+
+    span.mat-mdc-button-persistent-ripple::before {
+      background-color: transparent;
+    }
+
+    &:hover {
+      span.mdc-button__label {
+        text-decoration: underline;
+        background-color: var(--uq-main-purple);
+        color: #fff;
+      }
+    }
+  }
+
+  .quick-filters-and-filters-container {
+    button.scroll-arrow {
+      box-shadow: none;
+      margin-right: -1rem;
+      &:hover {
+        box-shadow: none;
+      }
+    }
+
+    .quick-filters-items-list-container {
+      border: var(--uq-border);
+      border-radius: var(--uq-border-radius);
+
+      nde-selected-filters-container {
+        nde-selected-filters.selected-filters-drop {
+          button.selected-filters-container {
+            border-radius: var(--uq-border-radius);
+          }
+
+          mat-chip-listbox mat-chip-option {
+            border-radius: var(--uq-border-radius);
+            &:hover {
+              background-color: var(--uq-main-purple);
+
+              .chipText {
+                color: #fff;
+                text-decoration: underline;
+              }
+
+              mat-icon path {
+                fill: #fff;
+              }
+            }
+          }
+        }
+      }
+      nde-quick-filters {
+        div.quick-filters-container {
+          gap: 0.5rem;
+
+          button.quick-filter-btn:not(.quick-filter-btn-active) {
+            color: #51247a !important;
+            border: none !important;
+            padding-inline: 0.5rem !important;
+
+            span.mdc-button__label {
+              text-decoration: underline !important;
+              color: var(--uq-main-purple);
+            }
+
+            &:hover {
+              span.mdc-button__label {
+                background-color: #51247a !important;
+                color: #fff !important;
+              }
+            }
+          }
+
+          button.quick-filter-btn.mdc-button.quick-filter-btn-active {
+            --uql-button-style-type: twentyseven-active;
+            padding-left: 2.25rem; // room for the "close" icon
+            padding-right: 1rem; // balance
+            border-radius: var(--uq-border-radius);
+
+            &:before {
+              @include uqBkgIconProperties();
+              background-image: var(--uq-icon-close-circle-purple);
+              top: 7px;
+              left: 7px;
+            }
+
+            &:hover {
+              background-color: var(--uq-main-purple);
+              color: #fff;
+              text-decoration: underline;
+
+              &:before {
+                background-image: var(--uq-icon-close-circle-white);
+              }
+            }
+          }
+
+          button.quick-filter-btn.mdc-button.quick-filter-btn-unselected {
+            --uql-button-style-type: twentyseven-unselected;
+
+            span.mdc-button__label {
+              font-weight: 400;
+            }
+
+            transition: none;
+
+            &:hover {
+              transition: none;
+
+              .mat-mdc-button-persistent-ripple.mdc-button__ripple {
+                background-color: #fff;
+                opacity: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  button.outside-button:not(.all-filters) { // "clear all" button
+    margin-right: 2px; // button is cropped when tabbing to it
+  }
+}

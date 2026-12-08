@@ -545,9 +545,10 @@ body.custom-nde-theme {
     }
   }
 
-  /* eg full, all filters button */
+  /* is this used? */
   button:has(> span:nth-of-type(5)):has(> mat-icon:nth-child(2)):has(> span.mdc-button__label) {
     &:not(:has(> span.mdc-button__label span)):not(:has(div)) {
+    &:not(.all-filters) { // show hide button, search-bar-filters
       --uql-button-style-type: eleven;
 
       span.mdc-button__label, mat-icon {
@@ -570,6 +571,7 @@ body.custom-nde-theme {
         }
       }
     }
+  }
   }
 
   /* eg full/colldisc, result header, sort by */
@@ -969,6 +971,15 @@ body.custom-nde-theme {
                       }
                     }
                   }
+                  &.outside-button { // quick filter "clear all" button
+                    &:hover {
+                      background-color: #fff;
+                      span.mdc-button__label {
+                        background-color: var(--uq-main-purple);
+                        color: #fff;
+                      }
+                    }
+                  }
                   &.back-dialog-btn { // tertiary
                     span.mdc-button__label {
                       text-decoration: underline;
@@ -1111,44 +1122,46 @@ body.custom-nde-theme {
   a, button.basic-button, button.mdc-button {
     &:has(> span:nth-of-type(4)){
       &:not(:has(> span:nth-of-type(5))):not(:has(div)) {
-        --uql-button-style-type: twentyeight;
-        text-decoration: underline;
-        --sys-inverse-on-surface: #fff;
-        &.facet-name {
-          // don't underline the sidebar checkbox labels
-          text-decoration: none;
-        }
-        // the big versions icon is BRIGHT GREEN OTB :(
-        mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
-          fill: var(--uq-main-purple);
-        }
-        span.mdc-button__label {
-          color: var(--uq-main-purple);
-          > span {
+        &:not(.quick-filter-btn) {
+          --uql-button-style-type: twentyeight;
+          text-decoration: underline;
+          --sys-inverse-on-surface: #fff;
+          &.facet-name {
+            // don't underline the sidebar checkbox labels
+            text-decoration: none;
+          }
+          // the big versions icon is BRIGHT GREEN OTB :(
+          mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
+            fill: var(--uq-main-purple);
+          }
+          span.mdc-button__label {
             color: var(--uq-main-purple);
+            > span {
+              color: var(--uq-main-purple);
+            }
           }
-        }
 
-        // overrides
-        &[routerlinkactive="active-link"] {
-          text-decoration: none;
-          span.mdc-button__label span {
-            color: var(--uq-colour-black);
+          // overrides
+          &[routerlinkactive="active-link"] {
+            text-decoration: none;
+            span.mdc-button__label span {
+              color: var(--uq-colour-black);
+            }
           }
-        }
-        &.cancel-dialog-btn {
-          text-decoration: none;
-        }
-        &.request-button {
-          text-decoration: none;
-          background-color: #fff;
-          border: var(--uq-button-border);
-          --mdc-filled-button-label-text-color: var(--uq-main-purple);
-          --mdc-filled-button-container-color: #fff;
-        }
-        &.advanced-search-btn-home-page {
-          .mdc-button__label span {
-            color: #fff;
+          &.cancel-dialog-btn {
+            text-decoration: none;
+          }
+          &.request-button {
+            text-decoration: none;
+            background-color: #fff;
+            border: var(--uq-button-border);
+            --mdc-filled-button-label-text-color: var(--uq-main-purple);
+            --mdc-filled-button-container-color: #fff;
+          }
+          &.advanced-search-btn-home-page {
+            .mdc-button__label span {
+              color: #fff;
+            }
           }
         }
       }
@@ -1195,40 +1208,57 @@ body.custom-nde-theme {
     &:has(> span:nth-of-type(4)):has(span.mdc-button__label) {
       &:not(:has(> span:nth-of-type(5))):not(:has(div)):not(:has(mat-icon)):not(:has(span.mdc-button__label span)) {
         &:not([data-qa="filters_applyFilters"]) {
-          --uql-button-style-type: thirtytwo;
+          &:not(.quick-filter-btn) {
+            --uql-button-style-type: thirtytwo;
 
-          span.mdc-button__label {
-            color: var(--uq-colour-black);
-          }
+            span.mdc-button__label {
+              color: var(--uq-colour-black);
+            }
 
-          // overrides
-          &[data-qa="reset button"] {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
+            // overrides
+            &.outside-button { // quick filter "clear all" button
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+                text-decoration: underline;
+              }
+              &:hover { // tight link
+                background-color: #fff;
+                border-color: #fff;
+                span.mdc-button__label {
+                  background-color: var(--uq-main-purple);
+                  color: #fff;
+                }
+              }
+
             }
-          }
-          &.advanced-search-btn-home-page,
-          &.cancel-dialog-btn {
-            span.mdc-button__label {
-              color: #fff;
+            &[data-qa="reset button"] {
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+              }
             }
-          }
-          &[aria-label="Send"] {
-            max-width: 10rem;
-            margin-inline: auto;
-            span.mdc-button__label {
-              color: #fff;
-              text-decoration: none;
+            &.advanced-search-btn-home-page,
+            &.cancel-dialog-btn {
+              span.mdc-button__label {
+                color: #fff;
+              }
             }
-          }
-          &.request-button, // "Place a resource delivery request" button on full results Requests panel
-          &.reset, // popup "purchase request" Reset button
-          &.getit-clear-filters-button,
-          &.summary-search-button.simple-search-button,
-          &.load-more-btn,
-          &.advanced-search-button:not(.advanced-search-btn-home-page) {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
+            &[aria-label="Send"] {
+              max-width: 10rem;
+              margin-inline: auto;
+              span.mdc-button__label {
+                color: #fff;
+                text-decoration: none;
+              }
+            }
+            &.request-button, // "Place a resource delivery request" button on full results Requests panel
+            &.reset, // popup "purchase request" Reset button
+            &.getit-clear-filters-button,
+            &.summary-search-button.simple-search-button,
+            &.load-more-btn,
+            &.advanced-search-button:not(.advanced-search-btn-home-page) {
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+              }
             }
           }
         }
