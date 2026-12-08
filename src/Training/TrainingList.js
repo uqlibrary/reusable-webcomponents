@@ -197,8 +197,8 @@ class TrainingList extends HTMLElement {
                 </span>
             </div>
             <div id="event-venue-${event.entityId}" data-testid="event-venue-${event.entityId}">${getVenueLabel(
-            event,
-        )}</div>
+                event,
+            )}</div>
         `;
 
         const detailContainer = eventElement.getElementsByClassName('uq-accordion__content').item(0);
