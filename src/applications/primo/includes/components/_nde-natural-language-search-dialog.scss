@@ -6,4 +6,17 @@ nde-natural-language-search-dialog {
     border-radius: var(--uq-border-radius);
     border-color: var(--uq-colour-grey-200);
   }
+  mat-dialog-actions {
+    button {
+      span.mdc-button__label {
+        color: #fff;
+        text-decoration: none;
+      }
+      &:hover {
+        span.mdc-button__label {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
 }
