@@ -80,4 +80,25 @@ nde-record-availability {
       display: none;
     }
   }
+  /* when an availability button opens in a new window, put an "out-link" icon on it that matches the in-use exlibris out-link icon */
+  [aria-label$="opens in a new window"] {
+    flex-direction: row-reverse; // reverse the position of the supplied icon, so our new icon can go on the right
+    padding-left: 20px;
+    padding-right: 36px !important;
+    mat-icon {
+      --mat-text-button-icon-offset: 8px;
+      --mat-text-button-icon-spacing: -4px;
+    }
+    &:before {
+      @include uqBkgIconProperties();
+      background-image: var(--nde-icon-outlink-purple);
+      right: 2px;
+    }
+    &:hover {
+      &:before {
+        background-image: var(--nde-icon-outlink-white);
+      }
+    }
+  }
+  /* END when an availability button opens in a new window, put an "out-link" icon on it that matches the in-use exlibris out-link icon */
 }
