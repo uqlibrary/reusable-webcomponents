@@ -97,15 +97,16 @@ nde-search-bar-filters {
 
           button.quick-filter-btn.mdc-button.quick-filter-btn-active {
             --uql-button-style-type: twentyseven-active;
-            padding-left: 2.25rem; // room for the "close" icon
-            padding-right: 1rem; // balance
+            padding-right: 2.25rem; // room for the "close" icon
+            padding-left: 1rem; // balance
             border-radius: var(--uq-border-radius);
 
             &:before {
               @include uqBkgIconProperties();
+              background-size: 1.8rem;
               background-image: var(--uq-icon-close-circle-purple);
-              top: 7px;
-              left: 7px;
+              top: 5px;
+              right: 7px;
             }
 
             &:hover {
