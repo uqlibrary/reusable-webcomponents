@@ -1,16 +1,3 @@
-// I think this is in the wrong place?
-nde-selected-filters {
-  mat-chip-option,
-  mat-chip-option .mat-mdc-chip-focus-overlay,
-  mat-chip-option.mat-mdc-chip span.mat-ripple.mat-mdc-chip-ripple {
-    border-radius: var(--uq-border-radius);
-  }
-
-  div.dropdown-box {
-    border-radius: var(--uq-border-radius);
-  }
-}
-
 nde-search-bar-filters {
   button.all-filters { // "SHow/hide filters" button
     margin-left: 2px; // button is cropped when tabbing to it
@@ -34,6 +21,24 @@ nde-search-bar-filters {
         background-color: var(--uq-main-purple);
         color: #fff;
       }
+    }
+  }
+
+  nde-selected-filters {
+    mat-chip-option,
+    mat-chip-option .mat-mdc-chip-focus-overlay,
+    mat-chip-option.mat-mdc-chip span.mat-ripple.mat-mdc-chip-ripple {
+      // handles buttons that appear under a dropdown,  eg select a "new records" filter in the sidebar
+      border-radius: var(--uq-border-radius);
+    }
+
+    div.dropdown-box {
+      border-radius: var(--uq-border-radius);
+    }
+
+    // has a dropdown arrow, so opens child buttons
+    &:has(mat-icon.select-arrow) {
+      padding-left: 0.5rem;
     }
   }
 
