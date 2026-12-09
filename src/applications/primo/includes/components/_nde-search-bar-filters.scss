@@ -39,6 +39,10 @@ nde-search-bar-filters {
     // has a dropdown arrow, so opens child buttons
     &:has(mat-icon.select-arrow) {
       padding-left: 0.5rem;
+      margin-right: 0.2rem;
+      button {
+        padding-right: 0.3rem;
+      }
     }
   }
 
@@ -46,6 +50,8 @@ nde-search-bar-filters {
     button.scroll-arrow {
       box-shadow: none;
       margin-right: -1rem;
+      border: var(--uq-border);
+      border-radius: 50% !important;
       &:hover {
         box-shadow: none;
       }
