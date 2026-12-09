@@ -1021,11 +1021,13 @@ body.custom-nde-theme {
                     border: var(--uq-button-border);
                     span.mdc-button__label {
                       color: #fff;
+                      text-decoration: none;
                     }
                     &:hover {
                       background-color: #fff;
                       span.mdc-button__label {
                         color: var(--uq-main-purple);
+                        text-decoration: underline;
                       }
                     }
                   }
