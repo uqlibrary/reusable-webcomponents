@@ -1,7 +1,6 @@
 nde-record-availability {
+  div.availability-container:has(button.quicklink-button),
   div.availability-status:has(button.available-at-button) {
-    border-radius: var(--uq-border-radius);
-    border: 1px solid var(--sys-primary);
     // make the button fill as much of the parent div as can be (except the icon gets in the way) to make the div take the hover effect
     margin-block: 0;
     padding: 0 0 0 0.8rem;
@@ -16,32 +15,31 @@ nde-record-availability {
         fill: #fff;
       }
     }
-    button:has(> span:nth-child(5)) {
-      --uql-button-style-type: avail;
-      &:hover {
-        span.mat-mdc-button-persistent-ripple::before {
-          background-color: var(--uq-main-purple);
+    button.quicklink-button,
+    button.available-at-button {
+      &:has(> span:nth-child(5)) {
+        --uql-button-style-type: twentyeight-avail; // override --uql-button-style-type: twentyeight as needed
+        &:hover {
+          span.mat-mdc-button-persistent-ripple::before {
+            background-color: var(--uq-main-purple);
+            color: #fff;
+            opacity: 1;
+            transition: background-color .2s ease-out, color .2s ease-out, border .2s ease-out;
+            border-radius: unset;
+          }
+          text-decoration: underline;
           color: #fff;
-          opacity: 1;
-          transition: background-color .2s ease-out, color .2s ease-out, border .2s ease-out;
-          border-radius: unset;
-        }
-        text-decoration: underline;
-        color: #fff;
-        span.mdc-button__label:not(:has(mat-icon)) {
-          line-height: normal;
+          span.mdc-button__label:not(:has(mat-icon)) {
+            line-height: normal;
+          }
         }
       }
-    }
-    button.available-at-button {
-      text-decoration: none;
+      text-decoration: none !important;
       padding-block: .25rem;
       padding-right: 1.25rem;
       margin-right: 0;
-      .mdc-button__label {
+      .mdc-button__label * {
         text-decoration: none;
-      }
-      .light-text {
         font-weight: 400;
       }
       &:hover {
@@ -85,5 +83,13 @@ nde-record-availability {
     mat-icon.mat-icon:has(+ button) {
       display: none;
     }
+  }
+
+  div.availability-status:has(button.available-at-button) {
+    border-radius: var(--uq-border-radius);
+    border: 1px solid var(--sys-primary);
+  }
+  div.availability-container:has(button.quicklink-button) {
+    padding-left: 0;
   }
 }
