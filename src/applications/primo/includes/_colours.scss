@@ -1145,6 +1145,9 @@ body.custom-nde-theme {
 
           &.cancel-dialog-btn {
             text-decoration: none;
+            .mdc-button__label {
+              color: #fff;
+            }
           }
 
           &.request-button {
@@ -1205,40 +1208,42 @@ body.custom-nde-theme {
     &:has(> span:nth-of-type(4)):has(span.mdc-button__label) {
       &:not(:has(> span:nth-of-type(5))):not(:has(div)):not(:has(mat-icon)):not(:has(span.mdc-button__label span)) {
         &:not([data-qa="filters_applyFilters"]) {
-          --uql-button-style-type: thirtytwo;
+          &:not(.cancel-dialog-btn) { // cancel resource delivery request dialog-close button
+            --uql-button-style-type: thirtytwo;
 
-          span.mdc-button__label {
-            color: var(--uq-colour-black);
-          }
+            span.mdc-button__label {
+              color: var(--uq-colour-black);
+            }
 
-          // overrides
-          &[data-qa="reset button"] {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
+            // overrides
+            &[data-qa="reset button"] {
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+              }
             }
-          }
-          &.advanced-search-btn-home-page,
-          &.cancel-dialog-btn {
-            span.mdc-button__label {
-              color: #fff;
+            &.advanced-search-btn-home-page,
+            &.cancel-dialog-btn {
+              span.mdc-button__label {
+                color: #fff;
+              }
             }
-          }
-          &[aria-label="Send"] {
-            max-width: 10rem;
-            margin-inline: auto;
-            span.mdc-button__label {
-              color: #fff;
-              text-decoration: none;
+            &[aria-label="Send"] {
+              max-width: 10rem;
+              margin-inline: auto;
+              span.mdc-button__label {
+                color: #fff;
+                text-decoration: none;
+              }
             }
-          }
-          &.request-button, // "Place a resource delivery request" button on full results Requests panel
-          &.reset, // popup "purchase request" Reset button
-          &.getit-clear-filters-button,
-          &.summary-search-button.simple-search-button,
-          &.load-more-btn,
-          &.advanced-search-button:not(.advanced-search-btn-home-page) {
-            span.mdc-button__label {
-              color: var(--uq-main-purple);
+            &.request-button, // "Place a resource delivery request" button on full results Requests panel
+            &.reset, // popup "purchase request" Reset button
+            &.getit-clear-filters-button,
+            &.summary-search-button.simple-search-button,
+            &.load-more-btn,
+            &.advanced-search-button:not(.advanced-search-btn-home-page) {
+              span.mdc-button__label {
+                color: var(--uq-main-purple);
+              }
             }
           }
         }
