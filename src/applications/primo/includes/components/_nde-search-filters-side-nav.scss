@@ -1,5 +1,6 @@
 nde-search-filters-side-nav {
   .side-nav-filters-actions button {
+    --uql-button-style-type: thirtyfive-apply;
     white-space: nowrap;
     &.apply-filters-btn {
       &.mdc-button.mdc-button--unelevated.mat-mdc-unelevated-button.mat-primary.mat-mdc-button-base { // specificity
@@ -7,6 +8,10 @@ nde-search-filters-side-nav {
 
         span.mdc-button__label {
           color: #fff;
+          text-transform: lowercase;
+          &:first-letter {
+            text-transform: uppercase;
+          }
         }
         &:hover {
           span.mdc-button__label {
@@ -17,6 +22,7 @@ nde-search-filters-side-nav {
     }
     &:not(.apply-filters-btn) { // clear button
       @include uqTertiaryButton();
+      transition: none;
       span.mdc-button__label {
         line-height: normal;
       }
@@ -24,13 +30,6 @@ nde-search-filters-side-nav {
         span.mat-mdc-button-persistent-ripple::before {
           background-color: transparent;
           opacity: 1;
-        }
-        background-color: #fff;
-        border-color: #fff;
-        color: var(--uq-main-purple);
-        span.mdc-button__label {
-          color: #fff;
-          background-color: var(--uq-main-purple);
         }
       }
     }

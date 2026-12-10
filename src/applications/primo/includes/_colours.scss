@@ -1111,44 +1111,54 @@ body.custom-nde-theme {
   a, button.basic-button, button.mdc-button {
     &:has(> span:nth-of-type(4)){
       &:not(:has(> span:nth-of-type(5))):not(:has(div)) {
-        --uql-button-style-type: twentyeight;
-        text-decoration: underline;
-        --sys-inverse-on-surface: #fff;
-        &.facet-name {
-          // don't underline the sidebar checkbox labels
-          text-decoration: none;
-        }
-        // the big versions icon is BRIGHT GREEN OTB :(
-        mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
-          fill: var(--uq-main-purple);
-        }
-        span.mdc-button__label {
-          color: var(--uq-main-purple);
-          > span {
-            color: var(--uq-main-purple);
-          }
-        }
+        &:not(.apply-filters-btn) { // filter sidebar "apply"
+          --uql-button-style-type: twentyeight;
+          text-decoration: underline;
+          --sys-inverse-on-surface: #fff;
 
-        // overrides
-        &[routerlinkactive="active-link"] {
-          text-decoration: none;
-          span.mdc-button__label span {
-            color: var(--uq-colour-black);
+          &.facet-name {
+            // don't underline the sidebar checkbox labels
+            text-decoration: none;
           }
-        }
-        &.cancel-dialog-btn {
-          text-decoration: none;
-        }
-        &.request-button {
-          text-decoration: none;
-          background-color: #fff;
-          border: var(--uq-button-border);
-          --mdc-filled-button-label-text-color: var(--uq-main-purple);
-          --mdc-filled-button-container-color: #fff;
-        }
-        &.advanced-search-btn-home-page {
-          .mdc-button__label span {
-            color: #fff;
+
+          // the big versions icon is BRIGHT GREEN OTB :(
+          mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
+            fill: var(--uq-main-purple);
+          }
+
+          span.mdc-button__label {
+            color: var(--uq-main-purple);
+
+            > span {
+              color: var(--uq-main-purple);
+            }
+          }
+
+          // overrides
+          &[routerlinkactive="active-link"] {
+            text-decoration: none;
+
+            span.mdc-button__label span {
+              color: var(--uq-colour-black);
+            }
+          }
+
+          &.cancel-dialog-btn {
+            text-decoration: none;
+          }
+
+          &.request-button {
+            text-decoration: none;
+            background-color: #fff;
+            border: var(--uq-button-border);
+            --mdc-filled-button-label-text-color: var(--uq-main-purple);
+            --mdc-filled-button-container-color: #fff;
+          }
+
+          &.advanced-search-btn-home-page {
+            .mdc-button__label span {
+              color: #fff;
+            }
           }
         }
       }
