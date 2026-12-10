@@ -11,12 +11,31 @@ nde-main-menu {
   }
 
   /* main menu label to standard UQ sentence case */
-  .main-menu-container a.main-menu-label span.mdc-button__label span,
-  .main-menu-container a.main-menu-label span.mdc-button__label {
-    text-transform: lowercase;
-    &:first-letter {
-      text-transform: uppercase;
+  .main-menu-container {
+    button,
+    a.main-menu-label {
+       span.mdc-button__label span,
+       span.mdc-button__label {
+        text-transform: lowercase;
+
+        &:first-letter {
+          text-transform: uppercase;
+        }
+      }
     }
   }
   /* END main menu label to standard UQ sentence case */
 }
+/* also sentence case the main menu popup that can be opened rom the "more" button on narrower screens */
+nde-main-menu-dialog {
+  div.show-more-main-menu-out-inner-wrapper a.main-menu-modal-btn {
+    span span span.text-uppercase {
+      text-transform: lowercase;
+
+      &:first-letter {
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+/* END also sentence case the main menu popup that can be opened rom the "more" button on narrower screens */
