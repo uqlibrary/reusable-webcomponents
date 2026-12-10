@@ -61,8 +61,6 @@ nde-search-filters-side-nav {
 nde-collection-discovery-container,
 nde-search-results-container  div.results-container > div:first-of-type {
   nde-search-filters-side-nav {
-    overflow-y: hidden;
-
     div.filters-side-nav-header {
       display: block;
       background-color: var(--uq-panel-background);
