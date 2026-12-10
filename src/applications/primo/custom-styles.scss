@@ -264,17 +264,20 @@ body.custom-nde-theme {
 
   /* Note: nde-logo is hidden in exlibris-primo repo custom.css file, to give fastest removal */
 
-  /* style the main search bar to be like search portal on drupal */
-  .top-bar-container nde-search-bar-presenter .search-bar-container .search-bar-wrapper {
-    background-color: #fff !important;
-    border-radius: var(--uq-border-radius) !important;
-    border: var(--uq-border) !important;
-    padding-left: 0 !important;
-    input {
-      padding-left: 1.4rem;
+  .top-bar-container nde-search-bar-presenter .search-bar-container {
+    flex-direction: row-reverse; // to get rid of the small gap on the left. justify-content did not do it
+    /* style the main search bar to be like search portal on drupal */
+    .search-bar-wrapper {
+      background-color: #fff !important;
+      border-radius: var(--uq-border-radius) !important;
+      border: var(--uq-border) !important;
+      padding-left: 0 !important;
+      input {
+        padding-left: 1.4rem;
+      }
     }
+    /* END style the main search bar to be like search portal on drupal */
   }
-  /* END style the main search bar to be like search portal on drupal */
 
   /* locations panel to be DS styled */
   .getit-location-card.mat-elevation-z0.ng-star-inserted {

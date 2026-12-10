@@ -1,5 +1,11 @@
 nde-top-bar {
+  @media (min-width: 1184px) {
+    &.padding-right-left-big {
+      padding-left: 0;
+    }
+  }
   .top-bar-container {
+    width: clamp(1088px, 85%, 1350px); // override nde clamp max value
     nde-search-bar-container.grid-item {
       nde-search-summary {
         section.search-summary {

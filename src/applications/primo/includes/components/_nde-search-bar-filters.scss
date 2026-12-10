@@ -1,7 +1,8 @@
 nde-search-bar-filters {
-  button.all-filters { // "SHow/hide filters" button
-    margin-left: 2px; // button is cropped when tabbing to it
+  button.all-filters { // "Show/hide filters" button
+    margin-left: 2px; // fix: button is cropped when tabbing to it
     margin-right: 21px;
+    padding-left: 6px;
 
     span.mdc-button__label, mat-icon {
       line-height: normal;
