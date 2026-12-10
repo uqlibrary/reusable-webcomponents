@@ -22,4 +22,10 @@ nde-search-results-container {
     margin-top: 0.5rem;
   }
   /* END filter sidebar styling */
+
+  /* pack page up more - this element is empty */
+  div.search-area-wrapper .search-result-content .resource-recommenders-container {
+    margin-bottom: 0;
+  }
+  /* END pack page up more - this is unused */
 }
