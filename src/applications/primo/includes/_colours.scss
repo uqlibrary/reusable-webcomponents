@@ -548,30 +548,30 @@ body.custom-nde-theme {
   /* is this used? */
   button:has(> span:nth-of-type(5)):has(> mat-icon:nth-child(2)):has(> span.mdc-button__label) {
     &:not(:has(> span.mdc-button__label span)):not(:has(div)) {
-    &:not(.all-filters) { // show hide button, search-bar-filters
-      --uql-button-style-type: eleven;
+      &:not(.all-filters) { // show hide button, search-bar-filters
+        --uql-button-style-type: eleven;
 
-      span.mdc-button__label, mat-icon {
-        line-height: normal;
-      }
+        span.mdc-button__label, mat-icon {
+          line-height: normal;
+        }
 
-      span.mdc-button__label {
-        text-decoration: underline;
-      }
-
-      span.mat-mdc-button-persistent-ripple::before {
-        background-color: transparent;
-      }
-
-      &:hover {
         span.mdc-button__label {
           text-decoration: underline;
-          background-color: var(--uq-main-purple);
-          color: #fff;
+        }
+
+        span.mat-mdc-button-persistent-ripple::before {
+          background-color: transparent;
+        }
+
+        &:hover {
+          span.mdc-button__label {
+            text-decoration: underline;
+            background-color: var(--uq-main-purple);
+            color: #fff;
+          }
         }
       }
     }
-  }
   }
 
   /* eg full/colldisc, result header, sort by */
@@ -1213,6 +1213,7 @@ body.custom-nde-theme {
         &:not(.selected-page):not(.generated-query-button) { // main menu link, edit AI generated query button
           &:not(.quick-filter-btn) {
             &:not([data-qa="submit-natural-language-search-form"]) {
+              &:not(.apply-filters-btn) { // filter sidebar "apply"
               --uql-button-style-type: twentyeight;
               text-decoration: underline;
               --sys-inverse-on-surface: #fff;
@@ -1253,6 +1254,7 @@ body.custom-nde-theme {
                   color: #fff;
                 }
               }
+            }
             }
           }
         }
