@@ -11,24 +11,40 @@ nde-favoritesapp {
     span[role="gridcell"]::before {
       border-radius: var(--uq-chip-border-radius);
     }
+
+    /* the labels on each favourite that look like chips */
     mat-chip-row.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
-      --mdc-chip-elevated-container-color: var(--uq-panel-background);
+      --uql-button-style-type: thirtyseven;
+      --mdc-chip-elevated-container-color: var(--uq-panel-background) !important;
       border-radius: var(--uq-chip-border-radius);
       .mat-mdc-chip-action-label {
-        --mdc-chip-label-text-color: var(--uq-main-purple);
-      }
-      // hover over the actual chip and nothing happens (as it has no action)
-      &:hover .mat-mdc-chip-focus-overlay {
-        background-color: var(--uq-panel-background);
-        opacity: 1;
+        --mdc-chip-label-text-color: var(--uq-main-purple) !important;
+        background-color: var(--uq-panel-background) !important;
       }
 
-      // hover over the 'x' button within the chip and we get a background circle
-      button.mat-mdc-chip-remove:hover .mat-mdc-chip-focus-overlay {
-        --mdc-chip-hover-state-layer-color: var(--uq-panel-background);
-        --mdc-chip-hover-state-layer-opacity: 1;
+      .mat-mdc-chip-focus-overlay {
+        background-color: transparent !important;
+        opacity: 0 !important;
+      }
+      // hover over the actual chip and nothing happens (as it has no action)
+      &:hover {
+        .mat-mdc-chip-focus-overlay {
+          background-color: var(--uq-panel-background) !important;
+          opacity: 1 !important;
+        }
+      }
+
+      // hover over the 'x' button within the chip and we get a circle in the background
+      button.mat-mdc-chip-remove:hover {
+        mat-icon {
+          path {
+            stroke: #000; // very distinct difference
+          }
+        }
       }
     }
+    /* END the labels on each favourite that look like chips */
+
     > div > div {
       margin-top: 0.5rem;
     }
