@@ -19,6 +19,20 @@ nde-favoritesapp {
     }
   }
 
+  .form-search-field-container,
+  .filters-container {
+    span.mat-body-medium {
+      font-size: 1rem;
+      --sys-body-medium: 400 1rem / 1.25rem var(--uq-body-font-family);
+    }
+  }
+
+  .form-search-field-container {
+    .search-input-field {
+      font-size: 1rem;
+    }
+  }
+
   .saved-records-toolbar .form-search-field .saved-records-search-field {
     border-radius: var(--uq-border-radius);
     background-color: #fff;

@@ -26,4 +26,10 @@
       --sys-outline: #51247a;
     }
   }
+
+  nde-results-per-page {
+    .mat-mdc-text-field-wrapper:hover .mat-mdc-form-field-focus-overlay {
+      --mat-form-field-hover-state-layer-opacity: 0; // avoid black background on hover
+    }
+  }
 }
