@@ -1114,10 +1114,6 @@ body.custom-nde-theme {
         --uql-button-style-type: twentyeight;
         text-decoration: underline;
         --sys-inverse-on-surface: #fff;
-        &.facet-name {
-          // don't underline the sidebar checkbox labels
-          text-decoration: none;
-        }
         // the big versions icon is BRIGHT GREEN OTB :(
         mat-icon.mat-icon.frbr-list-icon-color > svg > rect:first-of-type {
           fill: var(--uq-main-purple);
@@ -1130,6 +1126,12 @@ body.custom-nde-theme {
         }
 
         // overrides
+        &.facet-name {
+          text-decoration: none; // don't underline the sidebar checkbox labels, too busy
+          span.mdc-button__label {
+            color: var(--uq-heading-color);
+          }
+        }
         &[routerlinkactive="active-link"] {
           text-decoration: none;
           span.mdc-button__label span {
