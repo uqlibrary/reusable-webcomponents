@@ -946,18 +946,30 @@ body.custom-nde-theme {
                   }
 
                   // overrides
-                  &.barcode-search-button:not(.mat-mdc-button-disabled) {
-                    border: 2px solid var(--uq-main-purple);
-                    background-color: #fff;
-                    span.mdc-button__label {
-                      color: var(--uq-main-purple);
-                      text-decoration: none;
-                    }
-                    &:hover {
+                  &.barcode-search-button {
+                    &.mat-mdc-button-disabled,
+                    &[disabled="true"] {
                       background-color: var(--uq-main-purple);
+                      border: 2px solid var(--uq-main-purple);
+                      opacity: 50%;
                       span.mdc-button__label {
                         color: #fff;
-                        text-decoration: underline;
+                        text-decoration: none;
+                      }
+                    }
+                    &:not(.mat-mdc-button-disabled) {
+                      border: 2px solid var(--uq-main-purple);
+                      background-color: #fff;
+                      span.mdc-button__label {
+                        color: var(--uq-main-purple);
+                        text-decoration: none;
+                      }
+                      &:hover {
+                        background-color: var(--uq-main-purple);
+                        span.mdc-button__label {
+                          color: #fff;
+                          text-decoration: underline;
+                        }
                       }
                     }
                   }
@@ -1232,6 +1244,14 @@ body.custom-nde-theme {
                 }
 
                 // overrides
+                &.barcode-search-button {
+                  &.mat-mdc-button-disabled,
+                  &[disabled="true"] {
+                    background-color: var(--uq-main-purple);
+                    border: 2px solid var(--uq-main-purple);
+                    opacity: 50%;
+                  }
+                }
                 &.facet-name {
                   text-decoration: none; // don't underline the sidebar checkbox labels, too busy
                   span.mdc-button__label {
