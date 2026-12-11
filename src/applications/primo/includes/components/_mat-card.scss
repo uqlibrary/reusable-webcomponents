@@ -14,8 +14,15 @@ mat-card {
 }
 /* END panels should look like DS */
 
-/* but there are spots that should not have the border */
-nde-citation-trails mat-card-content {
-  border-width: 0;
+nde-citation-trails {
+  mat-card-header {
+    span.mat-label-large.text-uppercase {
+      color: var(--uq-body-copy);
+    }
+  }
+  /* but there are spots that should not have the DS border */
+  mat-card-content {
+    border-width: 0;
+  }
+  /* END but there are spots that should not have the DS border */
 }
-/* END but there are spots that should not have the border */

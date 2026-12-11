@@ -33,7 +33,7 @@ nde-user-area button.user-area-btn[aria-label="Open actions menu"] {
 
   &:has(span.styledUserName) span.styledUserName {
     --sys-primary: #fff;
-    color: #333 !important;
+    color: var(--uq-heading-color) !important;
 
     font-family: Roboto, Helvetica, Arial, sans-serif;
     font-size: 16px !important;

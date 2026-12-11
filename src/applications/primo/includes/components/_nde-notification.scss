@@ -93,3 +93,11 @@ nde-full-display-service-container, nde-account, nde-citation-trails {
 .notification-alert.info {
   --sys-surface-variant: var(--uq-background-alert-info);
 }
+
+nde-citation-trails {
+  nde-notification {
+    span.notification-text {
+      color: var(--uq-body-copy);
+    }
+  }
+}
