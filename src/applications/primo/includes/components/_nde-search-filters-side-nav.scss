@@ -74,6 +74,9 @@ nde-search-results-container  div.results-container > div:first-of-type {
       border-color: rgb(201, 201, 201);
       border-top-left-radius: var(--uq-border-radius);
       border-top-right-radius: var(--uq-border-radius);
+      h2.mat-title-medium {
+        color: var(--uq-body-copy);
+      }
       mat-divider {
         display: none;
         border-width: 0;

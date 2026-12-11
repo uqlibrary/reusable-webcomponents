@@ -201,6 +201,14 @@ body.custom-nde-theme {
   }
   /* END put a gap at the bottom of the sidebar */
 
+  /* open relevance dropdown on Collection discovery */
+  & > .cdk-overlay-container {
+    .mat-mdc-menu-item-text span {
+      color: var(--uq-body-copy);
+    }
+  }
+  /* END open relevance dropdown on Collection discovery */
+
   /* move the "too many main menu items" overflow popup down, to match OTB position against the main menu */
   & > .cdk-overlay-container > .cdk-global-overlay-wrapper:has(.show-more-main-menu-out-inner-wrapper-ul) {
     top: 230px;
