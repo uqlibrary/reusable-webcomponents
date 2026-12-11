@@ -26,7 +26,7 @@ nde-top-bar {
       }
       button.advanced-search-button.basic-button:has(mat-icon) {
         --uql-button-style-type: thirtysix;
-        .mdc-button__label {
+        .mdc-button__label * {
           text-decoration: underline;
         }
       }
