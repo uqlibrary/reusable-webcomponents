@@ -136,6 +136,11 @@ nde-requests {
           .request-title {
             margin-top: 1rem;
             font-weight: 500;
+            color: var(--uq-body-copy);
+          }
+
+          .request-description {
+            color: var(--uq-body-copy);
           }
 
           .request-card-icon-title-subtitle {
