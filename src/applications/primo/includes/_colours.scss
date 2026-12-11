@@ -949,14 +949,29 @@ body.custom-nde-theme {
               }
             }
             &.barcode-search-button {
-              border: 2px solid var(--uq-main-purple);
-              span.mdc-button__label {
-                color: #fff;
+              &.mat-mdc-button-disabled,
+              &[disabled="true"] {
+                background-color: var(--uq-main-purple);
+                border: 2px solid var(--uq-main-purple);
+                opacity: 50%;
+                span.mdc-button__label {
+                  color: #fff;
+                  text-decoration: none;
+                }
               }
-              &:hover {
+              &:not(.mat-mdc-button-disabled) {
+                border: 2px solid var(--uq-main-purple);
                 background-color: #fff;
                 span.mdc-button__label {
                   color: var(--uq-main-purple);
+                  text-decoration: none;
+                }
+                &:hover {
+                  background-color: var(--uq-main-purple);
+                  span.mdc-button__label {
+                    color: #fff;
+                    text-decoration: underline;
+                  }
                 }
               }
             }
@@ -1086,6 +1101,14 @@ body.custom-nde-theme {
         }
 
         // overrides
+        &.barcode-search-button {
+          &.mat-mdc-button-disabled,
+          &[disabled="true"] {
+            background-color: var(--uq-main-purple);
+            border: 2px solid var(--uq-main-purple);
+            opacity: 50%;
+          }
+        }
         &[routerlinkactive="active-link"] {
           text-decoration: none;
         }
