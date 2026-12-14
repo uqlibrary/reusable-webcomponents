@@ -19,6 +19,12 @@
     }
   }
 
+  .search-result-list-content {
+    [data-qa="did_you_mean"] {
+      color: var(--uq-body-copy);
+    }
+  }
+
   nde-actions-presenter {
     --mat-icon-button-state-layer-color:#eee9f2;
     --mat-icon-button-hover-state-layer-opacity: 1;

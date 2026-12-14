@@ -1541,7 +1541,10 @@ body.custom-nde-theme {
   /* END content indicator colours */
 
   nde-copy-to-clipboard {
-    --lightBG: var(--uq-colour-grey-50);
+    --lightBG: var(--uq-panel-background);
+    .copy-to-clipboard-cont {
+      color: var(--uq-body-copy);
+    }
   }
 
   // this may only apply to brief > top bar > "results per page", which is overridden above
