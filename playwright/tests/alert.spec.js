@@ -25,7 +25,7 @@ test.describe('Alert', () => {
     const normaliseSvgDataUri = (value) =>
         decodeURIComponent(
             String(value)
-                .replace(/^url\((['"]?)([\s\S]*)\1\)$/, '$2')  // strip url("...") wrapper
+                .replace(/^url\((['"]?)([\s\S]*)\1\)$/, '$2') // strip url("...") wrapper
                 .replace(/^data:image\/svg\+xml(?:;charset=utf-8)?,/i, ''), // strip data-uri prefix
         )
             // Normalise empty SVG elements.
