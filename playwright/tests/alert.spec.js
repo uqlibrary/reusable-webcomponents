@@ -136,6 +136,49 @@ test.describe('Alert', () => {
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-close')).not.toBeVisible(); // permanent alert, has no hide button
     });
 
+    test('Alerts can be read as an array', async ({ page }) => {
+        const getAlert = (alertIdentifierString) =>
+            page.locator('alert-list').locator(`uq-alert[id="${alertIdentifierString}"]`);
+
+        await page.goto('http://localhost:8080?user=getsArray');
+        await page.setViewportSize({ width: 320, height: 480 });
+        await expect(page.locator('alert-list').locator('uq-alert')).toHaveCount(3);
+
+        // first alert as expected
+        await assertIconIsVisible(getAlert(FIRST_ALERT_ID), ICON_INFO);
+        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-title')).toHaveText(
+            'This is an info alert that will show on all systems',
+        );
+        await expect(page.getByTestId(`alert-${FIRST_ALERT_ID}`)).toHaveCSS('background-color', COLOUR_UQ_INFO);
+        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-message')).toHaveText(
+            'This is the first message Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        );
+        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-link')).toHaveText('Alert 1 button label');
+        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-close')).toBeVisible();
+
+        // second alert as expected
+        await assertIconIsVisible(getAlert(SECOND_ALERT_ID), ICON_WARN);
+        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).toHaveText(
+            'This is a permanent urgent alert that will not show on primo',
+        );
+        await expect(page.getByTestId(`alert-${SECOND_ALERT_ID}`)).toHaveCSS('background-color', COLOUR_UQ_WARN);
+        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-message')).toHaveText('This is the second message');
+        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
+        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-close')).toBeVisible();
+
+        // third alert as expected
+        await assertIconIsVisible(getAlert(THIRD_ALERT_ID), ICON_ERROR);
+        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).toHaveText(
+            'This is a permanent extreme alert that will show on homepage only',
+        );
+        await expect(page.getByTestId(`alert-${THIRD_ALERT_ID}`)).toHaveCSS('background-color', COLOUR_UQ_ALERT);
+        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-message')).toHaveText('This is the third message');
+        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
+        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
+        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
+        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-close')).not.toBeVisible(); // permanent alert, has no hide button
+    });
+
     // we cant get "into" the alert within the alert-list to get an alert
     // so make a page which has just the alerts themselves
     test('Alert passes accessibility', async ({ page }) => {

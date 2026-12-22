@@ -64,7 +64,7 @@ class Alerts extends HTMLElement {
                         console.log('### a[1]', a[1]);
                         let alertData = a[1];
                         if (Array.isArray(alertData)) {
-                            // mock has two levels, prod has one - not clear why
+                            // mock object has two levels, prod has one - not clear why as they have the same structure
                             alertData = alertData[1];
                         }
                         console.log('### alertData', alertData);
