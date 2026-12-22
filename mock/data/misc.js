@@ -79,10 +79,10 @@ export const alerts = {
         "id": "4",
         "start": "2021-01-01 00:00:12",
         "end": "2025-12-31 23:59:12",
-        "title": "This is a permanent urgent alert that will show on all systems 2 of 2",
+        "title": "This is a permanent urgent alert that will not show on primo",
         "body": "This is the second message",
         "priority_type": "urgent",
-        "systems_hidden": [],
+        "systems_hidden": ['primo'],
         "systems_shown": [],
     },
     "5": {
