@@ -53,6 +53,9 @@ class Alerts extends HTMLElement {
         await new ApiAccess()
             .loadAlerts(system)
             .then((alerts) => {
+                console.log('### alertWrapper=', alertWrapper);
+                console.log('### alerts=', alerts);
+                console.log('### alerts.length=', alerts?.length);
                 /* istanbul ignore else  */
                 if (!!alertWrapper && !!alerts && alerts.length > 0) {
                     // loop through alerts
