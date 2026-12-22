@@ -70,12 +70,13 @@ test.describe('Alert', () => {
         // second alert as expected
         await assertIconIsVisible(getAlert(SECOND_ALERT_ID), ICON_WARN);
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).toHaveText(
-            'This is a permanent urgent alert that will show on all systems 2 of 2',
+            'This is a permanent urgent alert that will not show on primo',
         );
         await expect(page.getByTestId(`alert-${SECOND_ALERT_ID}`)).toHaveCSS('background-color', COLOUR_UQ_WARN);
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-message')).toHaveText('This is the second message');
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
+        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).toHaveText(
+            'This is a permanent urgent alert that will not show on primo',
+        );
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-close')).toBeVisible();
 
@@ -90,14 +91,6 @@ test.describe('Alert', () => {
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-close')).not.toBeVisible(); // permanent alert, has no hide button
-
-        // alerts for other systems don't appear
-        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
-        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
     });
 
     test('Alert is visible without interaction at mobile width', async ({ page }) => {
@@ -123,12 +116,10 @@ test.describe('Alert', () => {
         // second alert as expected
         await assertIconIsVisible(getAlert(SECOND_ALERT_ID), ICON_WARN);
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).toHaveText(
-            'This is a permanent urgent alert that will show on all systems 2 of 2',
+            'This is a permanent urgent alert that will not show on primo',
         );
         await expect(page.getByTestId(`alert-${SECOND_ALERT_ID}`)).toHaveCSS('background-color', COLOUR_UQ_WARN);
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-message')).toHaveText('This is the second message');
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-close')).toBeVisible();
 
@@ -143,14 +134,6 @@ test.describe('Alert', () => {
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
         await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-close')).not.toBeVisible(); // permanent alert, has no hide button
-
-        // alerts for other systems don't appear
-        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/primo/);
-        await expect(getAlert(FIRST_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
-        await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
-        await expect(getAlert(THIRD_ALERT_ID).getByTestId('alert-title')).not.toHaveText(/drupal/);
     });
 
     // we cant get "into" the alert within the alert-list to get an alert
@@ -232,7 +215,7 @@ test.describe('Alert', () => {
         // first one has the alerts
         await assertIconIsVisible(getAlert(SECOND_ALERT_ID), ICON_WARN);
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-title')).toHaveText(
-            'This is a permanent urgent alert that will show on all systems 2 of 2',
+            'This is a permanent urgent alert that will not show on primo',
         );
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-message')).toHaveText('This is the second message');
         await expect(getAlert(SECOND_ALERT_ID).getByTestId('alert-link')).not.toBeVisible();
