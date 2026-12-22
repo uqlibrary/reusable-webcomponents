@@ -53,7 +53,17 @@
     "js-yaml@3": "3.15.2",
     "js-yaml@4": "4.3.2",
     "minimatch@>=7.0.0 <11.0.8": "^11.0.8",
-    "glob@>=9.0.0 <=14.0.5": "^14.0.8"
+    "glob@>=9.0.0 <=14.0.5": "^14.0.8",
+    "semver@>=6.0.0 <6.3.2": "^6.3.2",
+    "semver@>=7.0.0 <7.8.6": "^7.8.6",
+    "renderkid": {
+      "css-select": "^7.0.0",
+      "htmlparser2": "^12.0.0",
+      "domutils": "^4.1.2"
+    },
+    "jest-environment-jsdom": {
+      "parse5": "^8.1.1"
+    }
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -86,7 +96,6 @@
     "replace-in-file-webpack-plugin": "^1.0.6",
     "sass": "^1.105.1",
     "sass-loader": "^17.0.1",
-    "start-server-and-test": "^3.0.13",
     "typescript": "^5.9.3",
     "webpack": "^5.105.0",
     "webpack-cli": "^5.1.4",
