@@ -62,7 +62,11 @@ class Alerts extends HTMLElement {
                     Object.entries(alerts).forEach((a) => {
                         console.log('### a', a);
                         console.log('### a[1]', a[1]);
-                        const alertData = a[1][1];
+                        let alertData = a[1];
+                        if (Array.isArray(alertData)) {
+                            // mock has two levels, prod has one - not clear why
+                            alertData = alertData[1];
+                        }
                         console.log('### alertData', alertData);
                         const alertElement = document.createElement('uq-alert');
 
