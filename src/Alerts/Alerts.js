@@ -53,13 +53,12 @@ class Alerts extends HTMLElement {
         await new ApiAccess()
             .loadAlerts(system)
             .then((alerts) => {
-                console.log('### alertWrapper=', alertWrapper);
-                console.log('### alerts=', alerts);
-                console.log('### alerts.length=', alerts?.length);
                 /* istanbul ignore else  */
-                if (!!alertWrapper && !!alerts && alerts.length > 0) {
+                if (!!alertWrapper && !!alerts && Object.entries(alerts).length > 0) {
                     // loop through alerts
-                    alerts.forEach((alertData) => {
+                    Object.entries(alerts).forEach((a) => {
+                        const alertData = a[1][1];
+                        // console.log('### alert=', alertData);
                         const alert = document.createElement('uq-alert');
 
                         // if the alert-list is inserted twice, all the elements will be inserted in the first instance. Weird.

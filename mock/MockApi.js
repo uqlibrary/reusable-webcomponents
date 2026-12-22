@@ -77,7 +77,7 @@ class MockApi {
         const queryString = new URLSearchParams(window.location.search);
         const requestType = !!queryString ? queryString.get('requestType') : window.location.hash.substring(window.location.hash.indexOf('?')).requestType;
 
-        const urlWithoutQueryString = !!url && url.length > 0 ? url.split('?')[0] : '';
+        const urlWithoutQueryString = !!url && url?.length > 0 ? url.split('?')[0] : '';
         if (url.startsWith('openathens/check/')) {
             const resolverRoot = 'https://resolver.library.uq.edu.au/openathens/redir?qurl=';
             if (requestType === 'error') {
@@ -155,7 +155,8 @@ class MockApi {
                 }
                 // it seems more flexible to filter the mock data here rather than create multiple mock files
                 // and conditionally return them
-                const filteredAlerts = alerts.filter(a => {
+                const filteredAlerts = Object.entries(alerts).filter(alert => {
+                    const a = alert[1];
                     if (!system) {
                         return true; // this page isn't part of a restricted system
                     }
