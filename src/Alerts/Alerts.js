@@ -53,27 +53,38 @@ class Alerts extends HTMLElement {
         await new ApiAccess()
             .loadAlerts(system)
             .then((alerts) => {
+                console.log('### alertWrapper=', alertWrapper);
+                console.log('### alerts=', alerts);
+                console.log('### alerts.length=', alerts?.length);
                 /* istanbul ignore else  */
-                if (!!alertWrapper && !!alerts && alerts.length > 0) {
+                if (!!alertWrapper && !!alerts && Object.entries(alerts).length > 0) {
                     // loop through alerts
-                    alerts.forEach((alertData) => {
-                        const alert = document.createElement('uq-alert');
+                    Object.entries(alerts).forEach((a) => {
+                        console.log('### a', a);
+                        console.log('### a[1]', a[1]);
+                        let alertData = a[1];
+                        if (Array.isArray(alertData)) {
+                            // mock object has two levels, prod has one - not clear why as they have the same structure
+                            alertData = alertData[1];
+                        }
+                        console.log('### alertData', alertData);
+                        const alertElement = document.createElement('uq-alert');
 
                         // if the alert-list is inserted twice, all the elements will be inserted in the first instance. Weird.
                         // so go into the shadow dom of the first instance and look to see if the id exists
                         const alertList = document.querySelector('alert-list');
                         const shadowDOM = !!alertList && alertList.shadowRoot;
-                        const alertExists =
+                        const alertElementExists =
                             !!shadowDOM && !!alertData && shadowDOM.querySelector(`#alert-${alertData.id}`);
                         /* istanbul ignore else  */
-                        if (!!alert && !alertExists) {
-                            !!alertData.id && alert.setAttribute('id', `alert-${alertData.id}`);
-                            !!alertData.body && alert.setAttribute('alertmessage', alertData.body);
-                            !!alertData.title && alert.setAttribute('alerttitle', alertData.title);
+                        if (!!alertElement && !alertElementExists) {
+                            !!alertData.id && alertElement.setAttribute('id', `alert-${alertData.id}`);
+                            !!alertData.body && alertElement.setAttribute('alertmessage', alertData.body);
+                            !!alertData.title && alertElement.setAttribute('alerttitle', alertData.title);
                             const alertIconIndex = (!!alertData && alertData.priority_type) || 'info';
-                            alert.setAttribute('prioritytype', alertIconIndex);
-                            if (document.cookie.indexOf('UQ_ALERT_' + alert.id + '=hidden') <= -1) {
-                                alertWrapper.appendChild(alert);
+                            alertElement.setAttribute('prioritytype', alertIconIndex);
+                            if (document.cookie.indexOf('UQ_ALERT_' + alertElement.id + '=hidden') <= -1) {
+                                alertWrapper.appendChild(alertElement);
                             }
                         }
                     });

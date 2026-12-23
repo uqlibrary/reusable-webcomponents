@@ -5,7 +5,14 @@ import ApiRoutes from '../src/ApiRoutes';
 import { apiLocale as apilocale } from '../src/ApiAccess/ApiAccess.locale';
 
 import spacesAvailability from './data/spacesAvailability';
-import { alerts, examSuggestions, learningResourceSuggestions, libHours, primoSuggestions } from './data/misc';
+import {
+    alertsArray,
+    alertsObject,
+    examSuggestions,
+    learningResourceSuggestions,
+    libHours,
+    primoSuggestions,
+} from './data/misc';
 
 import trainingEvents from './data/trainingobject';
 
@@ -77,7 +84,7 @@ class MockApi {
         const queryString = new URLSearchParams(window.location.search);
         const requestType = !!queryString ? queryString.get('requestType') : window.location.hash.substring(window.location.hash.indexOf('?')).requestType;
 
-        const urlWithoutQueryString = !!url && url.length > 0 ? url.split('?')[0] : '';
+        const urlWithoutQueryString = !!url && url?.length > 0 ? url.split('?')[0] : '';
         if (url.startsWith('openathens/check/')) {
             const resolverRoot = 'https://resolver.library.uq.edu.au/openathens/redir?qurl=';
             if (requestType === 'error') {
@@ -153,17 +160,18 @@ class MockApi {
                 if (searchParams.has('system')) {
                     system = searchParams.get('system');
                 }
-                // it seems more flexible to filter the mock data here rather than create multiple mock files
-                // and conditionally return them
-                const filteredAlerts = alerts.filter(a => {
-                    if (a.systems.length === 0) {
-                        return true; // display this alert on all systems
-                    }
-                    if (!!system && a.systems.includes(system)) {
-                        return true; // this alert is specific to this system - display
-                    }
-                    return false; // this alert is specific to a different system than this one - dont display
-                })
+
+                // the Alerts api result unexpectedly changed to an object when it had always been an array
+                // this happened a long time ago in Training webcomponent, and it seemed to end up to be random on whether we would get an array or an object (which, yes, is very strange!!)
+                // so handle it: if we get an object, convert it to an array
+                let filteredAlerts;
+                if (this.user === 'getsArray') {
+                    filteredAlerts = alertsArray?.filter(a => {
+                        return this.alertsFiltered(system, a);
+                    }) || [];
+                } else {
+                    filteredAlerts = !!alertsObject && this.objectFilter(alertsObject, system) || [];
+                }
                 return this.response(200, filteredAlerts, true);
 
             case apiRoute.TRAINING_API().apiUrl:
@@ -365,6 +373,38 @@ class MockApi {
                 }
 
         }
+    }
+
+    // the api actually does the filtering for us, so possibly this is overkill
+    // but it does allow us to _see_ what real alerts would do
+    // Change the system displayed by changing the system name on
+    // <alert-list system="homepage">
+    // in index.html
+    alertsFiltered = (system, a) => {
+        console.log('### a=', a);
+        let include = true;
+        if (!system) {
+            include = true; // this page isn't part of a restricted system
+        }
+        if (a.systems_shown.length > 0 && !a.systems_shown.includes(system)) {
+            include = false; // this alert is only meant for certain systems, and this page isn't in that system
+        }
+        if (a.systems_hidden.length > 0 && !!a.systems_hidden.includes(system)) {
+            include = false; // this alert is not to be shown on this system
+        }
+        return include; // this alert is unaffected by any
+    };
+
+    objectFilter = (alertList, system) => {
+        const result = {};
+        for (const alertId of Object.keys(alertList)) {
+            const alert = alertList[alertId];
+            if (this.alertsFiltered(system, alert)) {
+                result[alertId] = alert;
+            }
+        }
+
+        return result;
     }
 }
 
