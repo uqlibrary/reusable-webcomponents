@@ -185,6 +185,7 @@
 
                 if (!document.querySelector('alert-list')) {
                     const alerts = document.createElement('alert-list');
+                    !!alerts && alerts.setAttribute('system', 'guides');
                     !!alerts && document.body.insertBefore(alerts, firstElement);
                 }
 
@@ -248,7 +249,11 @@
     }
 
     function isInEditMode() {
-        if (window.location.hostname === 'uq.libapps.com' && window.location.pathname.startsWith('/libguides/admin')) {
+        if (
+            window.location.hostname === 'uq.libapps.com' &&
+            (window.location.pathname.startsWith('/libguides/admin') ||
+                window.location.pathname.includes('/guides/edit/'))
+        ) {
             return true;
         }
         return false;

@@ -333,27 +333,27 @@ class SearchPortal extends HTMLElement {
             clearButton.addEventListener('click', function (e) {
                 clearSearchTerm();
                 that.clearSearchResults();
-                that.shadowRoot.getElementById('clear-search-term').classList.add('hidden');
+                that.shadowRoot.getElementById('clear-search-term')?.classList.add('hidden');
             });
 
         function bindRestrictionsAccordion() {
             const accordionContainer = that.shadowRoot.getElementById('restrictions-accordian');
-            const paragraphs = accordionContainer.getElementsByTagName('p');
-            const icons = accordian.getElementsByTagName('svg');
+            const paragraphs = accordionContainer?.getElementsByTagName('p');
+            const icons = accordian?.getElementsByTagName('svg');
             const firstIcon = !!icons && icons.length > 0 && icons[0];
             const showHideBlock = that.shadowRoot.getElementById('restrictions-accordian');
-            if (!!accordionContainer.classList.contains('container-opened')) {
+            if (!!accordionContainer?.classList.contains('container-opened')) {
                 !!showHideBlock && showHideBlock.setAttribute('hidden', '');
 
                 accordionContainer.style.height = 0;
-                accordionContainer.classList.remove('container-opened');
+                accordionContainer?.classList.remove('container-opened');
                 !!firstIcon && firstIcon.classList.remove('accordian-icon-open');
             } else {
                 !!showHideBlock && showHideBlock.removeAttribute('hidden');
 
                 const firstParagraph = !!paragraphs && paragraphs.length > 0 && paragraphs[0];
                 accordionContainer.style.height = 32 + firstParagraph?.scrollHeight + 'px';
-                accordionContainer.classList.add('container-opened');
+                accordionContainer?.classList.add('container-opened');
                 !!firstIcon && firstIcon.classList.add('accordian-icon-open');
             }
         }
@@ -438,9 +438,9 @@ class SearchPortal extends HTMLElement {
 
         // update the clear search field visibility here
         if (!!inputField.value) {
-            that.shadowRoot.getElementById('clear-search-term').classList.remove('hidden');
+            that.shadowRoot.getElementById('clear-search-term')?.classList.remove('hidden');
         } else {
-            that.shadowRoot.getElementById('clear-search-term').classList.add('hidden');
+            that.shadowRoot.getElementById('clear-search-term')?.classList.add('hidden');
         }
 
         if (!!inputField.value && inputField.value.length > 3 && !isRepeatingString(inputField.value)) {
@@ -724,7 +724,7 @@ class SearchPortal extends HTMLElement {
             for (let ii = 0; ii < searchPortalLocale.typeSelect.items.length; ii++) {
                 const testClassName = `label-${ii}-button`;
 
-                if (portalTypeContainer.classList.contains(testClassName)) {
+                if (portalTypeContainer?.classList.contains(testClassName)) {
                     portalTypeContainer.className = portalTypeContainer.className.replace(testClassName, '').trim();
                     break;
                 }
