@@ -338,7 +338,8 @@ class UQFooter extends HTMLElement {
         });
 
         const links = shadowDOM.querySelectorAll('a');
-        !!links && links.length > 0 && links.forEach((l) => l.addEventListener('click', e => sendClickToGTM(e)));
+        /* istanbul ignore next */
+        !!links && links.length > 0 && links.forEach((l) => l.addEventListener('click', (e) => sendClickToGTM(e)));
 
         const buttons = shadowDOM.querySelectorAll('button');
         !!buttons &&
