@@ -352,7 +352,6 @@ if (typeof readyFryer !== 'function') {
     };
 
     function highlightCulturallySignificantEntriesOnListPage() {
-        console.log('### highlightCulturallySignificantEntriesOnListPage');
         /*
         each article that needs cultural advice on a list page is currently provided with structure like this:
         <article>
@@ -487,6 +486,12 @@ if (typeof readyFryer !== 'function') {
             buildAtomBreadcrumbsinSiteHeader(siteHeader);
 
             moveActionMenuToSiteHeader(siteHeader);
+        }
+
+        if (!document.querySelector('alert-list')) {
+            const alerts = document.createElement('alert-list');
+            !!alerts && alerts.setAttribute('system', 'fryer');
+            document.body.insertBefore(alerts, firstElement);
         }
 
         const atomHomelink = document.querySelector('.header-outer a:first-of-type');

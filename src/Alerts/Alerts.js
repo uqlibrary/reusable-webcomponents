@@ -54,7 +54,7 @@ class Alerts extends HTMLElement {
             .loadAlerts(system)
             .then((alerts) => {
                 /* istanbul ignore else  */
-                if (!!alertWrapper && !!alerts && alerts.length > 0) {
+                if (!!alertWrapper && !!alerts && Object.entries(alerts).length > 0) {
                     // loop through alerts
                     alerts.forEach((alertData) => {
                         const alert = document.createElement('uq-alert');

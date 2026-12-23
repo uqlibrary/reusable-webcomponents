@@ -422,6 +422,15 @@ md-menu-item button.md-button svg:nth-of-type(n+2) {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
+
+    .account-menu-spaces button { // spaces button
+        div.textwrapper span {
+            white-space: nowrap;
+        }
+        svg {
+            width: 44px !important;
+        }
+    }
 }
 // logged out menu doesnt need a divider
 .prm-user-menu-content {
@@ -1213,9 +1222,12 @@ prm-personal-info prm-change-lang {
 
 // restyle the account area to allow for inclusion of standard Library Account items PT #182204834
 .my-library-card-ctm .textwrapper,
-.my-favorties-ctm .textwrapper,
-.my-search-history-ctm .textwrapper {
+.my-favorties-ctm .textwrapper {
     display: flex;
+    flex-direction: column;
+}
+.my-search-history-ctm .textwrapper {
+    display: inline-flex;
     flex-direction: column;
 }
 
