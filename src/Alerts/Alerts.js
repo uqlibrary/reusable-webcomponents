@@ -53,27 +53,35 @@ class Alerts extends HTMLElement {
         await new ApiAccess()
             .loadAlerts(system)
             .then((alerts) => {
+                // if we get an object, convert it to an array
+                const standardisedAlerts =
+                    !!alerts && typeof alerts === 'object'
+                        ? Object.keys(alerts).map((key) => {
+                              return alerts[key];
+                          })
+                        : /* istanbul ignore next */ alerts;
                 /* istanbul ignore else  */
-                if (!!alertWrapper && !!alerts && Object.entries(alerts).length > 0) {
+                if (!!alertWrapper && !!standardisedAlerts && standardisedAlerts.length > 0) {
                     // loop through alerts
-                    alerts.forEach((alertData) => {
-                        const alert = document.createElement('uq-alert');
+                    standardisedAlerts?.forEach((alertData) => {
+                        const alertElement = document.createElement('uq-alert');
 
                         // if the alert-list is inserted twice, all the elements will be inserted in the first instance. Weird.
                         // so go into the shadow dom of the first instance and look to see if the id exists
                         const alertList = document.querySelector('alert-list');
                         const shadowDOM = !!alertList && alertList.shadowRoot;
-                        const alertExists =
+                        const alertElementExists =
                             !!shadowDOM && !!alertData && shadowDOM.querySelector(`#alert-${alertData.id}`);
+
                         /* istanbul ignore else  */
-                        if (!!alert && !alertExists) {
-                            !!alertData.id && alert.setAttribute('id', `alert-${alertData.id}`);
-                            !!alertData.body && alert.setAttribute('alertmessage', alertData.body);
-                            !!alertData.title && alert.setAttribute('alerttitle', alertData.title);
+                        if (!!alertElement && !alertElementExists) {
+                            !!alertData.id && alertElement.setAttribute('id', `alert-${alertData.id}`);
+                            !!alertData.body && alertElement.setAttribute('alertmessage', alertData.body);
+                            !!alertData.title && alertElement.setAttribute('alerttitle', alertData.title);
                             const alertIconIndex = (!!alertData && alertData.priority_type) || 'info';
-                            alert.setAttribute('prioritytype', alertIconIndex);
-                            if (document.cookie.indexOf('UQ_ALERT_' + alert.id + '=hidden') <= -1) {
-                                alertWrapper.appendChild(alert);
+                            alertElement.setAttribute('prioritytype', alertIconIndex);
+                            if (document.cookie.indexOf('UQ_ALERT_' + alertElement.id + '=hidden') <= -1) {
+                                alertWrapper.appendChild(alertElement);
                             }
                         }
                     });
