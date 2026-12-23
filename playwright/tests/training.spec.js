@@ -1118,6 +1118,16 @@ test.describe('Training', () => {
             await page.keyboard.press('ArrowUp');
             // and we are back on the parent campus button
             await expect(trainingFilterElement.getByTestId('training-filter-location-container')).toBeFocused();
+
+            await page.keyboard.press('ArrowDown');
+            await page.keyboard.press('ArrowDown');
+            await page.keyboard.press('ArrowDown');
+            // we are on the last item
+            await expect(trainingFilterElement.getByTestId('training-filter-location-select-2')).toBeFocused();
+
+            // tabbing from the final element takes us to the week dropdown
+            await page.keyboard.press('Tab');
+            await expect(trainingFilterElement.getByTestId('training-filter-week-container')).toBeFocused();
         });
         test('user can tab from campus dropdown button to week dropdown button', async ({ page }) => {
             const trainingElement = page.getByTestId('test-with-filter');
@@ -1188,6 +1198,38 @@ test.describe('Training', () => {
             await trainingFilter.getByTestId('training-filter-select-week-14').focus();
             await page.keyboard.press('ArrowDown');
             await expect(trainingFilter.getByTestId('training-filter-select-week-14')).toBeFocused();
+        });
+        test('the user can tab and back-tab between week dropdown and location dropdown', async ({ page }) => {
+            const trainingElement = page.getByTestId('test-with-filter');
+            await expect(trainingElement.locator('training-filter')).toBeVisible();
+            const trainingFilterElement = trainingElement.locator('training-filter');
+
+            // put focus on the "clear keyword" 'x' button
+            await expect(trainingFilterElement.getByTestId('training-filter-clear-keyword')).toBeVisible();
+            await trainingFilterElement.getByTestId('training-filter-clear-keyword').focus();
+
+            // tab to the location dropdown
+            await page.keyboard.press('Tab');
+            await expect(trainingFilterElement.getByTestId('training-filter-location-container')).toBeFocused();
+
+            // tab to the week dropdown
+            await page.keyboard.press('Tab');
+            await expect(trainingFilterElement.getByTestId('training-filter-week-container')).toBeFocused();
+
+            // open the week dropdown (so we can test it closes on back tab)
+            await expect(trainingFilterElement.getByTestId('training-filter-select-week-0')).not.toBeVisible();
+            await page.keyboard.press('Enter');
+            await expect(trainingFilterElement.getByTestId('training-filter-select-week-0')).toBeVisible();
+
+            // back-tab from week dropdown to locations dropdown
+            const byWeekButton = trainingFilterElement.getByTestId('training-filter-week-dropdown');
+            await expect(byWeekButton).toBeVisible();
+            await byWeekButton.focus();
+            await page.keyboard.press('Shift+Tab');
+            await expect(trainingFilterElement.getByTestId('training-filter-location-container')).toBeFocused();
+
+            // the week dropdown closed on back-tab
+            await expect(trainingFilterElement.getByTestId('training-filter-select-week-0')).not.toBeVisible();
         });
         test('the user can tab from the week dropdown to the quick links', async ({ page }) => {
             const trainingElement = page.getByTestId('test-with-filter');

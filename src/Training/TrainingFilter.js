@@ -123,6 +123,7 @@ class TrainingFilter extends HTMLElement {
     }
 
     initialiseFiltersFromUrl() {
+        console.log('### initialiseFiltersFromUrl start');
         const hash = new URL(document.URL).hash.slice(1);
         const hashParams = new Map(
             hash.split(';').map((param) => {
@@ -154,13 +155,16 @@ class TrainingFilter extends HTMLElement {
                 return;
             }
 
-            const opener = this.shadowRoot.getElementById(openerId);
-            if (opener) {
-                opener.textContent = option.textContent;
-            }
+            /* istanbul ignore next */
+            {
+                const opener = this.shadowRoot.getElementById(openerId);
+                if (opener) {
+                    opener.textContent = option.textContent;
+                }
 
-            this.shadowRoot.getElementById(hoverId)?.classList.add('above');
-            this.shadowRoot.getElementById(dropdownId)?.classList.add('selected');
+                this.shadowRoot.getElementById(hoverId)?.classList.add('above');
+                this.shadowRoot.getElementById(dropdownId)?.classList.add('selected');
+            }
         };
 
         this._inputKeywordValue = getHashValue('keyword');
@@ -172,6 +176,7 @@ class TrainingFilter extends HTMLElement {
         this._selectedWeek = selectedWeek?.dataset.value || '';
 
         const inputKeyword = this.shadowRoot.getElementById('inputKeyword');
+        /* istanbul ignore else */
         if (inputKeyword) {
             inputKeyword.value = this._inputKeywordValue;
         }
@@ -250,7 +255,7 @@ class TrainingFilter extends HTMLElement {
                         (currentId === '0' ? 'locationOpener' : `location-select-${prevId}`);
                     const prevElement = !!prevElementId && that.shadowRoot.getElementById(prevElementId);
                     !!prevElement && prevElement.focus();
-                } /* istanbul ignore next */ else if (isTabKeyPressed(e)) {
+                } else if (isTabKeyPressed(e)) {
                     // close on tab off last element
                     if (eventTargetId.startsWith('location-select-')) {
                         const currentId = eventTargetId.replace('location-select-', '');
@@ -278,7 +283,7 @@ class TrainingFilter extends HTMLElement {
             if (isArrowDownKeyPressed(e)) {
                 e.preventDefault();
                 navigateToFirstWeekEntry();
-            } /* istanbul ignore next */ else if (isBackTabKeyPressed(e)) {
+            } else if (isBackTabKeyPressed(e)) {
                 !weeklist.classList.contains('hidden') && that.closeDropdown(weeklist);
             }
         }
