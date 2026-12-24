@@ -90,6 +90,7 @@ class UserAccount extends ApiAccess {
             bc.postMessage('account_updated');
 
             bc.onmessage = (messageEvent) => {
+                /* istanbul ignore else */
                 if (messageEvent.data === 'account_removed') {
                     this.showLoggedOutButton();
                     this.logUserOut();
