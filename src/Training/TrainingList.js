@@ -116,13 +116,13 @@ class TrainingList extends HTMLElement {
         return this.hasAttribute('hide-category-title');
     }
 
-    get account() {
-        return this._account;
-    }
-
-    set account(value) {
-        this._account = value;
-    }
+    // get account() {
+    //     return this._account;
+    // }
+    //
+    // set account(value) {
+    //     this._account = value;
+    // }
 
     connectedCallback() {
         this.attachShadow({ mode: 'open' });
@@ -133,10 +133,10 @@ class TrainingList extends HTMLElement {
         // Save element refs
         this.rootElement = this.shadowRoot.getElementById('training-list');
 
-        setTimeout(() => {
-            // let main account go first, minimise multiple calls to account api
-            this.checkAuthorisedUser();
-        }, 100);
+        // setTimeout(() => {
+        //     // let main account go first, minimise multiple calls to account api
+        //     this.checkAuthorisedUser();
+        // }, 100);
     }
 
     addEventListeners() {
@@ -197,8 +197,8 @@ class TrainingList extends HTMLElement {
                 </span>
             </div>
             <div id="event-venue-${event.entityId}" data-testid="event-venue-${event.entityId}">${getVenueLabel(
-                event,
-            )}</div>
+            event,
+        )}</div>
         `;
 
         const detailContainer = eventElement.getElementsByClassName('uq-accordion__content').item(0);
@@ -231,29 +231,29 @@ class TrainingList extends HTMLElement {
             start: event.start,
             end: event.end,
             venue: event.venue,
-            userId: (this.account && this.account.id) || '',
-            userName: (this.account && this.account.name) || '',
-            userEmail: (this.account && this.account.email) || '',
+            // userId: (this.account && this.account.id) || '',
+            // userName: (this.account && this.account.name) || '',
+            // userEmail: (this.account && this.account.email) || '',
         };
     }
 
     clearEvents() {
         this.rootElement.innerHTML = '';
     }
-
-    async checkAuthorisedUser() {
-        const that = this;
-        that.account = {};
-        return new UserAccount().get().then((accountData) => {
-            if (!!accountData && accountData.hasOwnProperty('status')) {
-                if (accountData.status === apiLocale.USER_LOGGED_IN) {
-                    that.account = accountData.account;
-                    return true;
-                }
-                return false;
-            }
-        });
-    }
+    //
+    // async checkAuthorisedUser() {
+    //     const that = this;
+    //     that.account = {};
+    //     return new UserAccount().get().then((accountData) => {
+    //         if (!!accountData && accountData.hasOwnProperty('status')) {
+    //             if (accountData.status === apiLocale.USER_LOGGED_IN) {
+    //                 that.account = accountData.account;
+    //                 return true;
+    //             }
+    //             return false;
+    //         }
+    //     });
+    // }
 }
 
 export default TrainingList;
