@@ -331,7 +331,7 @@ const trainingEventsObject = {
         "url": null,
         "onlineInstructions": null,
         "venue": "Online, Zoom",
-        "bookingType": 1,
+        "bookingType": 3,
         "bookingSettings": null,
         "workGroupId": 117,
         "attendance": {

@@ -248,7 +248,7 @@ test.describe('Training', () => {
             const trainingDetailElement1 = trainingList.getByTestId(
                 NVIVO_NEXT_STEPS_DROPIN('training-event-detail-content'),
             );
-            await expect(trainingDetailElement1.locator('#bookingText')).toHaveText('Booking is not required');
+            await expect(trainingDetailElement1.locator('#bookingText')).toHaveText('Booking is required');
             await trainingList.getByTestId(NVIVO_NEXT_STEPS_DROPIN('training-event-detail-toggle')).click(); // close detail item
 
             await trainingList
@@ -299,9 +299,10 @@ test.describe('Training', () => {
             page,
             context,
         }) => {
+            // button click takes us to studenthub
             await context.route('https://studenthub.uq.edu.au/**', async (route) => {
                 await route.fulfill({
-                    body: `studenthub loaded`,
+                    body: `studenthub loaded 1`,
                 });
             });
 
@@ -329,16 +330,17 @@ test.describe('Training', () => {
             const newPage = await pagePromise;
             await newPage.waitForLoadState('networkidle');
             const bodyText = await newPage.locator('body').textContent();
-            expect(bodyText).toContain('studenthub loaded');
+            expect(bodyText).toContain('studenthub loaded 1');
         });
 
         test('has correct details for logged out user with unidentifiable location and full course', async ({
             page,
             context,
         }) => {
+            // button click takes us to studenthub
             await context.route('https://studenthub.uq.edu.au/**', async (route) => {
                 await route.fulfill({
-                    body: `studenthub loaded`,
+                    body: `studenthub loaded 2`,
                 });
             });
 
@@ -367,7 +369,7 @@ test.describe('Training', () => {
             const newPage = await pagePromise;
             await newPage.waitForLoadState('networkidle');
             const bodyText = await newPage.locator('body').textContent();
-            expect(bodyText).toContain('studenthub loaded');
+            expect(bodyText).toContain('studenthub loaded 2');
         });
         test('shows a multi day event', async ({ page }) => {
             const trainingElement = page.getByTestId('test-with-filter');
